@@ -174,7 +174,7 @@ export function SignatureCTA({
 
 export function ContactForm() {
   return (
-    <form className="contact-form" action="#">
+    <form className="contact-form" action="#" data-clarity-mask="true">
       <div className="contact-grid">
         <label>
           <span>Name</span>
