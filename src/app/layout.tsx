@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import { PublicAnalytics } from "@/components/public-analytics";
 import { SiteShell } from "@/components/site-shell";
 
 const bodyFont = localFont({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body>
         <SiteShell>{children}</SiteShell>
+        <PublicAnalytics />
       </body>
     </html>
   );
