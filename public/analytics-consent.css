@@ -1,0 +1,55 @@
+#livane-analytics-preferences {
+  position: fixed;
+  z-index: 10000;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: calc(100% - 2rem);
+  color: #171a20;
+  font: 400 0.875rem/1.5 system-ui, sans-serif;
+  text-align: right;
+}
+
+#livane-analytics-options {
+  box-sizing: border-box;
+  width: min(22rem, 100%);
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #d4d7dc;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 2rem #0003;
+  text-align: left;
+}
+
+#livane-analytics-options[hidden] { display: none; }
+
+#livane-analytics-options h2 {
+  margin: 0 0 0.375rem;
+  font: 700 1rem/1.4 system-ui, sans-serif;
+  color: inherit;
+}
+
+#livane-analytics-options p { margin: 0 0 0.875rem; }
+#livane-analytics-options a { color: #233a66; text-decoration: underline; }
+
+#livane-analytics-preferences button {
+  min-height: 44px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #586173;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: #171a20;
+  cursor: pointer;
+  font: 600 0.875rem/1.3 system-ui, sans-serif;
+}
+
+#livane-analytics-preferences :is(button, a):focus-visible {
+  outline: 2px solid #2858a0;
+  outline-offset: 2px;
+}
+
+.livane-analytics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
