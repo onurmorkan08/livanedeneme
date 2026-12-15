@@ -22,15 +22,16 @@
   }
 
 
-  // Consent-gated business events; fixed labels only, no form values or raw URLs.
+  // US-only business events; fixed labels only, no form values or raw URLs.
+  let regionAllowed = false;
   let businessEventsBound = false;
   function bindBusinessEvents() {
     if (businessEventsBound) return;
     businessEventsBound = true;
-    const canMeasure = () => readChoice() !== 'denied' &&
+    const canMeasure = () => regionAllowed && readChoice() !== 'denied' &&
       navigator.globalPrivacyControl !== true && !privateRoute.test(location.pathname) &&
       !(location.pathname === '/contact' && location.search);
-    const canCollect = () => canMeasure() && readChoice() === 'granted' &&
+    const canCollect = () => canMeasure() &&
       typeof window.clarity === 'function';
     let pendingEvents = [];
     function flush() {
@@ -104,12 +105,20 @@
   }
 
   function startClarity() {
-    if (document.getElementById(clarityId) || navigator.globalPrivacyControl === true) return;
+    if (!regionAllowed || readChoice() === 'denied' || document.getElementById(clarityId) || navigator.globalPrivacyControl === true || privateRoute.test(location.pathname) || (location.pathname === '/contact' && location.search)) return;
+    // Public static documents are isolated from the CRM's Next.js client navigation.
+    if (location.pathname !== '/' && !/\.html$/i.test(location.pathname)) return;
 
     window.clarity ||= function (...args) {
       (window.clarity.q ||= []).push(args);
     };
-    signalConsent('granted');
+    signalConsent(readChoice() === 'granted' ? 'granted' : 'denied');
+    const maskFields = root => {
+      if (root.matches?.('form,input,textarea,select,[contenteditable]')) root.setAttribute('data-clarity-mask','true');
+      root.querySelectorAll?.('form,input,textarea,select,[contenteditable]').forEach(el => el.setAttribute('data-clarity-mask','true'));
+    };
+    maskFields(document);
+    new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1) maskFields(n); }))).observe(document.body,{childList:true,subtree:true});
 
     const tag = document.createElement('script');
     tag.id = clarityId;
@@ -119,87 +128,46 @@
     document.head.append(tag);
   }
 
-  function initialize() {
-    if (document.getElementById('livane-analytics-preferences')) return;
-
-    const styles = document.createElement('link');
-    styles.rel = 'stylesheet';
-    styles.href = '/analytics-consent.css';
-    document.head.append(styles);
-
-    const preferences = document.createElement('div');
-    preferences.id = 'livane-analytics-preferences';
-    preferences.innerHTML = `
-      <section id="livane-analytics-options" aria-labelledby="livane-analytics-title" hidden>
-        <h2 id="livane-analytics-title">Your Website Experience</h2>
-        <p>We use anonymous website measurements to improve our service. You may also allow optional session recordings with Microsoft Clarity, or decline all optional analytics.
-          <a href="/privacy-policy.html">Privacy policy</a></p>
-        <div class="livane-analytics-actions">
-          <button type="button" data-analytics-choice="granted">Accept</button>
-          <button type="button" data-analytics-choice="denied">Decline</button>
-        </div>
-      </section>
-      <button type="button" data-analytics-settings aria-controls="livane-analytics-options"
-        aria-expanded="false">Analytics preferences</button>
-    `;
-    document.body.append(preferences);
-
-    const options = preferences.querySelector('section');
-    const settings = preferences.querySelector('[data-analytics-settings]');
-    const allow = preferences.querySelector('[data-analytics-choice="granted"]');
-
-    function showOptions(open) {
-      options.hidden = !open;
-      settings.setAttribute('aria-expanded', String(open));
-    }
-
-    let choice = readChoice();
-    showOptions(false);
-    if (choice === 'granted') startClarity();
-    else clearClarityCookies();
-    bindBusinessEvents();
-
-    settings.addEventListener('click', () => {
-      showOptions(options.hidden);
-      if (!options.hidden) allow.focus();
-    });
-
-    function applyChoice(nextChoice) {
-      choice = nextChoice;
-      if (choice === 'granted') {
-        startClarity();
-      } else if (document.getElementById(clarityId)) {
-        signalConsent('denied');
+  async function initialize() {
+    // No banner or prompt. The opt-out is an ordinary control on the privacy policy.
+    const optOut = document.getElementById('livane-analytics-optout');
+    if (optOut) {
+      const paint = () => {
+        optOut.textContent = readChoice() === 'denied' ? 'Optional analytics disabled' : 'Disable optional analytics';
+        optOut.disabled = readChoice() === 'denied';
+      };
+      paint();
+      optOut.addEventListener('click', () => {
+        document.cookie = preferenceCookie + '=denied; Max-Age=31536000; ' + siteCookie;
+        if (typeof window.clarity === 'function') signalConsent('denied');
         clearClarityCookies();
-        // A fresh document removes the loaded tracker and its listeners.
         window.location.reload();
-      } else {
-        clearClarityCookies();
-      }
-    }
-
-    for (const button of options.querySelectorAll('[data-analytics-choice]')) {
-      button.addEventListener('click', () => {
-        const nextChoice = button.dataset.analyticsChoice;
-        document.cookie = `${preferenceCookie}=${nextChoice}; Max-Age=15552000; ${siteCookie}`;
-        applyChoice(nextChoice);
-        showOptions(false);
-        settings.focus();
       });
     }
-
     function syncChoice() {
-      const saved = readChoice();
-      if (saved !== choice) {
-        applyChoice(saved);
-        showOptions(false);
+      if (readChoice() === 'denied' || navigator.globalPrivacyControl === true) {
+        regionAllowed = false;
+        clearClarityCookies();
+        if (document.getElementById(clarityId)) {
+          signalConsent('denied');
+          window.location.reload();
+        }
       }
     }
-
-    window.addEventListener('pageshow', syncChoice);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') syncChoice();
-    });
+    addEventListener('pageshow', syncChoice);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncChoice(); });
+    if (readChoice() === 'denied' || navigator.globalPrivacyControl === true) {
+      clearClarityCookies();
+      return;
+    }
+    try {
+      const response = await fetch('/api/public-analytics', { cache:'no-store', credentials:'same-origin', referrerPolicy:'no-referrer' });
+      if (!response.ok || (await response.json()).enabled !== true) return;
+    } catch { return; }
+    if (readChoice() === 'denied' || navigator.globalPrivacyControl === true) return;
+    regionAllowed = true;
+    startClarity();
+    bindBusinessEvents();
   }
 
   if (document.readyState === 'loading') {
