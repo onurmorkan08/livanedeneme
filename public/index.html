@@ -23,8 +23,17 @@
 .material-story .material-composition[data-motion]>.material-caption{z-index:9}
 @media(prefers-reduced-motion:reduce){.plan-section .plan-canvas[data-motion] .plan-note,.material-story .material-composition[data-motion]>.mat{transform:none!important;opacity:1!important;transition:none!important}}
 </style>
+<style id="home-reference-brand-fix">
+/* The hero artwork already contains the approved visual wordmark. */
+body.home-hero-brand-hidden > .nav .brand{visibility:hidden}
+body > .nav .brand{transition:opacity .2s ease}
+body.home-hero-brand-hidden > .nav .brand{opacity:0}
+@keyframes homeReferenceMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reference-marquee[aria-labelledby="ref-marquee-title"] .reference-marquee-track{animation-name:homeReferenceMarquee}
+@media(prefers-reduced-motion:reduce){.reference-marquee[aria-labelledby="ref-marquee-title"] .reference-marquee-track{animation:none}.reference-marquee[aria-labelledby="ref-marquee-title"] .reference-marquee-window{overflow-x:auto}}
+</style>
 </head>
-<body>
+<body class="home-hero-brand-hidden">
 <div class="intro" aria-hidden="true"><div class="intro-logo"><img src="livane_logo.png" alt=""><div class="intro-line"><i></i></div></div></div>
 <div class="cursor-dot"></div><div class="cursor-ring"></div>
 <header class="nav">
@@ -55,39 +64,19 @@
       <div class="marquee-logo"><img src="assets/logos/best-door.svg" alt="Best Door"><span>Manufacturing partner</span></div>
       <div class="marquee-logo"><img src="assets/logos/eurasia-stone.svg" alt="EurAsia Stone"><span>Sourcing partner</span></div>
       <div class="marquee-logo"><img src="assets/logos/ng-kutahya.svg" alt="NG Kutahya"><span>Sourcing partner</span></div>
-      <div class="marquee-logo"><img src="assets/logos/nsu-art-museum.svg" alt="NSU Art Museum"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/logos/delano.svg" alt="Delano"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/logos/yby-entourage.svg" alt="YBY Entourage"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/logos/kaseya-center.svg" alt="Kaseya Center"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/logos/okan-tower.svg" alt="Okan Tower"><span>Contracted / upcoming</span></div>
-      <div class="marquee-logo"><img src="assets/logos/best-door.svg" alt="Best Door"><span>Manufacturing partner</span></div>
-      <div class="marquee-logo"><img src="assets/logos/eurasia-stone.svg" alt="EurAsia Stone"><span>Sourcing partner</span></div>
-      <div class="marquee-logo"><img src="assets/logos/ng-kutahya.svg" alt="NG Kutahya"><span>Sourcing partner</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/nsu-art-museum.svg" alt=""><span>Completed reference</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/delano.svg" alt=""><span>Completed reference</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/yby-entourage.svg" alt=""><span>Completed reference</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/kaseya-center.svg" alt=""><span>Completed reference</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/okan-tower.svg" alt=""><span>Contracted / upcoming</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/best-door.svg" alt=""><span>Manufacturing partner</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/eurasia-stone.svg" alt=""><span>Sourcing partner</span></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="assets/logos/ng-kutahya.svg" alt=""><span>Sourcing partner</span></div>
     </div>
   </div>
 </section>
 
-<section class="reference-marquee" aria-label="Selected references, projects and partners">
-  <div class="reference-marquee-label">Selected references / contracted work / partners</div>
-  <div class="reference-marquee-window">
-    <div class="reference-marquee-track">
-      <div class="marquee-logo"><img src="assets/reference-logos/nsu-art-museum.svg" alt="NSU Art Museum Fort Lauderdale"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/delano.svg" alt="Delano South Beach"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/entourage-in-the-sun.svg" alt="Entourage in the Sun"><span>Completed reference</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/okan-tower.svg" alt="Okan Tower Miami"><span>Contracted / upcoming</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/best-door.svg" alt="Best Door USA"><span>Manufacturing partner</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/eurasia-stone.svg" alt="EurAsia Stone"><span>Sourcing partner</span></div>
-      <div class="marquee-logo"><img src="assets/reference-logos/ng-kutahya.svg" alt="NG KÃ¼tahya Seramik"><span>Sourcing partner</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/nsu-art-museum.svg" alt=""><span>Completed reference</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/delano.svg" alt=""><span>Completed reference</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/entourage-in-the-sun.svg" alt=""><span>Completed reference</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/okan-tower.svg" alt=""><span>Contracted / upcoming</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/best-door.svg" alt=""><span>Manufacturing partner</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/eurasia-stone.svg" alt=""><span>Sourcing partner</span></div>
-      <div class="marquee-logo" aria-hidden="true"><img src="assets/reference-logos/ng-kutahya.svg" alt=""><span>Sourcing partner</span></div>
-    </div>
-  </div>
-</section>
+
 
 
 
@@ -238,6 +227,18 @@
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)active.add(e.target);else{active.delete(e.target);reset(e.target)}});request();},{rootMargin:'80px'});
  observer.observe(plan);observer.observe(materials);
  addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});
+})();
+</script>
+<script id="home-hero-brand-fix">
+(function(){
+ const hero=document.querySelector('.hero-v71'),nav=document.querySelector('header.nav');
+ if(!hero||!nav){document.body.classList.remove('home-hero-brand-hidden');return;}
+ let pending=false;
+ function update(){pending=false;document.body.classList.toggle('home-hero-brand-hidden',hero.getBoundingClientRect().bottom>nav.getBoundingClientRect().bottom);}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('pageshow',schedule);
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(hero);
+ update();
 })();
 </script>
 </body></html>
