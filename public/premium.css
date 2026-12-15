@@ -236,3 +236,45 @@
   .intro .intro-line {left:53%;top:54.5%;width:46vw!important;height:5px;}
 }
 @media(prefers-reduced-motion:reduce){.intro::before{display:none;animation:none!important;}}
+
+
+/* Natural dappled daylight: independent raster shadow layers, stationary artwork. */
+.intro::before,.intro::after {
+  content:"";position:absolute;inset:auto;pointer-events:none;z-index:1;
+  background-repeat:no-repeat;background-size:100% 100%;
+  mix-blend-mode:multiply;will-change:transform;
+}
+.intro::before {
+  background-image:url('/assets/livane-leaf-canopy-top.webp');
+  width:87%;height:46%;top:-4%;right:-3%;opacity:.92;
+  transform-origin:92% 0%;
+  animation:livaneCanopyBreeze 3.8s ease-in-out infinite;
+}
+.intro::after {
+  background-image:url('/assets/livane-leaf-canopy-side.webp');
+  width:30%;height:82%;right:-3%;top:20%;opacity:.78;
+  transform-origin:100% 25%;
+  animation:livaneSideBreeze 4.9s ease-in-out infinite;
+}
+@keyframes livaneCanopyBreeze {
+  0%,100%{transform:translate3d(-1.2%,-.3%,0) rotate(-1.5deg)}
+  24%{transform:translate3d(1.8%,1.1%,0) rotate(1.7deg)}
+  46%{transform:translate3d(.4%,-.6%,0) rotate(.3deg)}
+  69%{transform:translate3d(-2.1%,1.8%,0) rotate(-2.1deg)}
+  86%{transform:translate3d(.1%,.5%,0) rotate(.6deg)}
+}
+@keyframes livaneSideBreeze {
+  0%,100%{transform:translate3d(0,0,0) rotate(.5deg)}
+  22%{transform:translate3d(-3.4%,1.2%,0) rotate(-2deg)}
+  44%{transform:translate3d(1.9%,-1.6%,0) rotate(1.5deg)}
+  70%{transform:translate3d(-1.5%,2.4%,0) rotate(-.6deg)}
+  86%{transform:translate3d(-.6%,.4%,0) rotate(.2deg)}
+}
+.intro .intro-line i {animation-duration:2.05s;}
+@media(max-aspect-ratio:6/5) {
+  .intro::before {width:140%;height:31%;right:-8%;top:-2%;background-size:100% 100%;opacity:.92;}
+  .intro::after {width:55%;height:61%;right:-5%;top:32%;opacity:.78;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .intro::before,.intro::after {display:block;animation:none!important;will-change:auto;}
+}
