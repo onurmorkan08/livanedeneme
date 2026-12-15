@@ -27,11 +27,26 @@
   function bindBusinessEvents() {
     if (businessEventsBound) return;
     businessEventsBound = true;
-    const canCollect = () => readChoice() === 'granted' &&
+    const canMeasure = () => readChoice() !== 'denied' &&
       navigator.globalPrivacyControl !== true && !privateRoute.test(location.pathname) &&
-      !(location.pathname === '/contact' && location.search) &&
-      !document.hidden && typeof window.clarity === 'function';
-    const event = name => { if (canCollect()) window.clarity('event', name); };
+      !(location.pathname === '/contact' && location.search);
+    const canCollect = () => canMeasure() && readChoice() === 'granted' &&
+      typeof window.clarity === 'function';
+    let pendingEvents = [];
+    function flush() {
+      if (!canMeasure()) { pendingEvents = []; return; }
+      if (!pendingEvents.length) return;
+      const events = pendingEvents.splice(0, 25);
+      fetch('/api/public-analytics', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({type:pageType, events}),
+        referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+    }
+    const event = name => {
+      if (!canMeasure()) return;
+      pendingEvents.push(name);
+      if (pendingEvents.length >= 20) flush();
+      if (name !== 'pageview' && canCollect()) window.clarity('event', name);
+    };
     const route = location.pathname.replace(/\.html$/i, '').replace(/\/$/, '') || '/';
     const pageType = /^\/(?:v71\/)?blog(?:\/|$)/i.test(route) ? 'blog' :
       /^\/(?:v71\/)?projects(?:\/|$)/i.test(route) ? 'projects' :
@@ -39,12 +54,17 @@
       /\/thank-you$/i.test(route) ? 'confirmation' :
       route === '/' || /\/index$/i.test(route) ? 'home' : 'public_content';
     if (canCollect()) window.clarity('set', 'livane_page_type', pageType);
+    event('pageview');
+    flush();
+    setInterval(flush, 30000);
+    addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
     if (pageType === 'confirmation') event('quote_confirmation_page');
     const startedForms = new WeakSet();
     const isInquiry = () => /\/(?:quote|contact)(?:\.html)?\/?$/i.test(location.pathname);
     document.addEventListener('focusin', e => {
       const form = e.target.closest?.('form');
-      if (form && isInquiry() && canCollect() && !startedForms.has(form)) {
+      if (form && isInquiry() && canMeasure() && !startedForms.has(form)) {
         startedForms.add(form); event('inquiry_form_started');
       }
     }, true);
@@ -71,7 +91,7 @@
     let pending = false;
     function measure() {
       pending = false;
-      if (!canCollect()) return;
+      if (!canMeasure()) return;
       const max = document.documentElement.scrollHeight - innerHeight;
       if (max <= 0) return;
       const percent = 100 * Math.max(0, scrollY) / max;
@@ -97,7 +117,6 @@
     tag.referrerPolicy = 'origin';
     tag.src = 'https://www.clarity.ms/tag/zstfw32u2f';
     document.head.append(tag);
-    bindBusinessEvents();
   }
 
   function initialize() {
@@ -113,7 +132,7 @@
     preferences.innerHTML = `
       <section id="livane-analytics-options" aria-labelledby="livane-analytics-title" hidden>
         <h2 id="livane-analytics-title">Your Website Experience</h2>
-        <p>We use optional analytics cookies to improve your experience and provide better service.
+        <p>We use anonymous website measurements to improve our service. You may also allow optional session recordings with Microsoft Clarity, or decline all optional analytics.
           <a href="/privacy-policy.html">Privacy policy</a></p>
         <div class="livane-analytics-actions">
           <button type="button" data-analytics-choice="granted">Accept</button>
@@ -135,9 +154,10 @@
     }
 
     let choice = readChoice();
-    showOptions(!choice);
+    showOptions(false);
     if (choice === 'granted') startClarity();
     else clearClarityCookies();
+    bindBusinessEvents();
 
     settings.addEventListener('click', () => {
       showOptions(options.hidden);
@@ -172,7 +192,7 @@
       const saved = readChoice();
       if (saved !== choice) {
         applyChoice(saved);
-        showOptions(!saved);
+        showOptions(false);
       }
     }
 
