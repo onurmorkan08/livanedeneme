@@ -202,3 +202,37 @@
             drop-shadow(3px 5px 4px rgba(69,50,29,.17)) !important;
   }
 }
+
+
+/* Approved raised signage artwork with independent, gently moving botanical shadows. */
+.intro {
+  background:#c5ac90 url('/assets/livane-wind-intro-desktop.webp') center / 100% 100% no-repeat;
+  isolation:isolate;
+  overflow:hidden;
+}
+.intro::before {
+  content:"";position:absolute;inset:-6%;z-index:1;pointer-events:none;
+  background:url('/assets/livane-wind-shadow.svg') center / 100% 100% no-repeat;
+  opacity:.25;mix-blend-mode:multiply;transform-origin:15% 8%;
+  animation:livaneWindSway 6.8s ease-in-out infinite;
+}
+.intro .intro-logo {z-index:2;}
+.intro .intro-logo img {display:none!important;}
+.intro .intro-line {
+  left:52.7%;top:68.6%;width:29.4vw!important;
+  height:clamp(4px,.65vw,10px);border:1px solid rgba(255,250,238,.65);
+  background:rgba(115,87,57,.18);box-shadow:0 4px 9px rgba(80,56,31,.24);
+}
+.intro .intro-line i {background:linear-gradient(#fff6e6,#f0dfc5);}
+@keyframes livaneWindSway {
+  0%,100%{transform:translate3d(-.5%,.15%,0) rotate(-1deg)}
+  28%{transform:translate3d(1.05%,-.2%,0) rotate(.65deg)}
+  53%{transform:translate3d(.25%,.45%,0) rotate(-.35deg)}
+  76%{transform:translate3d(-.85%,-.15%,0) rotate(1.1deg)}
+}
+@media(max-aspect-ratio:6/5){
+  .intro {background-image:url('/assets/livane-wind-intro-mobile.webp');}
+  .intro::before {background-size:145% 100%;background-position:18% center;opacity:.22;}
+  .intro .intro-line {left:53%;top:54.5%;width:46vw!important;height:5px;}
+}
+@media(prefers-reduced-motion:reduce){.intro::before{display:none;animation:none!important;}}
