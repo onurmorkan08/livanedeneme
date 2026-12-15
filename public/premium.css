@@ -183,3 +183,22 @@
   .intro,.intro .intro-line i {transition:none!important;animation:none!important}
   .intro .intro-line i {width:100%}
 }
+
+
+/* Livane intro: dimensional ivory signage, retaining the original alpha silhouette. */
+.intro .intro-logo img {
+  filter: drop-shadow(.5px 1px 0 #ded1bb)
+          drop-shadow(.8px 1px 0 #bbaa91)
+          drop-shadow(1px 1.5px 0 #a18c70)
+          drop-shadow(3px 5px 3px rgba(69,50,29,.32))
+          drop-shadow(6px 9px 8px rgba(69,50,29,.17)) !important;
+}
+@media(max-aspect-ratio:6/5) {
+  .intro .intro-logo img {
+    filter: drop-shadow(.4px .7px 0 #ded1bb)
+            drop-shadow(.5px .8px 0 #bbaa91)
+            drop-shadow(.7px 1px 0 #a18c70)
+            drop-shadow(2px 3px 2px rgba(69,50,29,.32))
+            drop-shadow(3px 5px 4px rgba(69,50,29,.17)) !important;
+  }
+}
