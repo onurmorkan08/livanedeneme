@@ -153,3 +153,25 @@
 @media(max-width:900px) {
   .nav-login-mobile {display:block; position:absolute;right:70px;top:50%;transform:translateY(-50%);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.86);}
 }
+
+
+/* Approved Livane loading screen only. Append after existing premium.css rules. */
+.intro {
+  --livane-scene-width: max(100vw,177.77778dvh);
+  background: #c9a273 url('/assets/livane-approved-intro.webp') center / cover no-repeat;
+  position: fixed;
+}
+.intro .intro-logo {
+  position:absolute; left:50%; top:calc(50% + var(--livane-scene-width) * .1211);
+  transform:translate(-50%,-50%); width:calc(var(--livane-scene-width) * .3724) !important; margin:0 !important;
+}
+.intro .intro-logo img { display:none !important; }
+.intro .intro-line { height:clamp(3px, .65vw, 10px); width:100%; border-radius:999px; background:rgba(250,245,232,.25); margin:0 !important; overflow:hidden; }
+.intro .intro-line i { background:#faf5e8; border-radius:999px; }
+@media (max-aspect-ratio:6/5) {
+ .intro {background-image:url('/assets/livane-approved-intro-mobile.webp');}
+ .intro .intro-logo {top:47%; width:min(72vw,380px) !important;}
+ .intro .intro-logo img {display:block !important; content:url('/assets/livane-original-ivory.png'); width:100% !important; height:auto !important; filter:none !important;}
+ .intro .intro-line {margin:clamp(26px,6vh,50px) auto 0 !important; width:70% !important; height:4px;}
+}
+@media (prefers-reduced-motion:reduce){.intro,.intro .intro-line i{transition:none!important;animation:none!important}.intro .intro-line i{width:100%}}
