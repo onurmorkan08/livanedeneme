@@ -14,6 +14,42 @@
 <style id="home-knowledge-styles">
 .home-knowledge{padding:7rem 0;background:#f5f1eb;color:#1d2026}.home-knowledge .hk-wrap{width:min(1180px,calc(100% - 3rem));margin:auto}.home-knowledge .section-label{margin-bottom:1.25rem}.hk-intro{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;margin-bottom:2rem}.hk-intro h2{font-family:"Libre Caslon Display",serif;font-size:clamp(2rem,4vw,3.6rem);line-height:1.02}.hk-intro p{line-height:1.8;color:#54514c}.hk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.hk-card{background:rgba(255,255,255,.55);border:1px solid rgba(32,32,32,.1);border-radius:20px;padding:1.35rem 1.25rem}.hk-card span{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#7d7b78;margin-bottom:.6rem}.hk-card h3{font-size:1.15rem;margin:0 0 .65rem}.hk-card p,.hk-card li{color:#52504c;line-height:1.7}.hk-card ul{padding-left:1.1rem;margin:.35rem 0 0}.hk-faq{display:grid;grid-template-columns:1.08fr .92fr;gap:1rem;margin-top:1rem}.hk-faqbox,.hk-next{background:#111827;color:#eef3fa;border-radius:20px;padding:1.5rem;border:1px solid rgba(255,255,255,.08)}.hk-faqbox h3,.hk-next h3{font-size:1.2rem;margin-bottom:.75rem}.hk-faqbox details{border-top:1px solid rgba(255,255,255,.09);padding:.9rem 0}.hk-faqbox details:first-of-type{border-top:0;padding-top:0}.hk-faqbox summary{cursor:pointer;font-weight:600}.hk-faqbox p,.hk-next p{color:rgba(238,243,250,.7);line-height:1.75;margin-top:.5rem}.hk-next ul{padding-left:1.1rem;color:rgba(238,243,250,.84);line-height:1.8}.hk-next a{display:inline-flex;align-items:center;margin-top:1rem;color:#a4c7ff;text-decoration:none;border-bottom:1px solid rgba(164,199,255,.45)}@media(max-width:900px){.hk-intro,.hk-faq,.hk-grid{grid-template-columns:1fr}}
 </style>
+<style id="livane-assembly-style">
+#livane-assembly{background:#111312;color:#f4efe6;padding:clamp(44px,7vw,110px) max(5vw,calc((100vw - 1440px)/2));isolation:isolate}
+#livane-assembly *{box-sizing:border-box}
+#livane-assembly .la-index{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff28;padding-bottom:15px;color:#cfbfa5;font:500 10px/1.5 Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+#livane-assembly .la-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,80px);align-items:end;margin:30px 0}
+#livane-assembly h2{font:400 clamp(49px,7.5vw,118px)/.89 "Libre Caslon Display",Georgia,serif;letter-spacing:-.045em;margin:0;color:#f4efe6}
+#livane-assembly h2 em{font-weight:400;color:#cfb798}
+#livane-assembly p{font:400 14px/1.8 Inter,sans-serif;color:#c8c2b8;max-width:470px;margin:0}
+#livane-assembly .la-stage{position:relative;aspect-ratio:3/2;min-height:260px;max-height:760px;border:1px solid #ffffff20;background:radial-gradient(ellipse at 49% 44%,#655c4c,#35342e 58%,#1c201d 96%);overflow:hidden;isolation:isolate}
+#livane-assembly canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y}
+#livane-assembly .la-status{position:absolute;top:16px;left:16px;z-index:2;background:#171a17cb;border:1px solid #e5d5b32b;padding:8px 11px;color:#e4d2b1;font:500 9px/1.4 Inter,sans-serif;letter-spacing:.1em}
+#livane-assembly .la-status i{display:inline-block;background:#cbb18b;width:6px;height:6px;border-radius:50%;margin-right:7px}
+#livane-assembly .la-stage-index{position:absolute;right:16px;top:16px;color:#d6c7af;z-index:2;font:500 9px/1.4 Inter,sans-serif;letter-spacing:.13em}
+#livane-assembly #aa-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;background:#262a25;overflow:hidden}
+#livane-assembly #aa-fallback[hidden],#livane-assembly #aa-controls[hidden]{display:none}
+#livane-assembly #aa-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48}
+#livane-assembly #aa-fallback div{position:relative;max-width:290px;margin:20px;padding:18px;background:#141713db;color:#f4eee3;font:400 13px/1.7 Inter,sans-serif}
+#livane-assembly .la-controls{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding:24px 0 20px}
+#livane-assembly #aa-step{font:500 10px/1.4 Inter,sans-serif;color:#d0b895;letter-spacing:.13em;text-transform:uppercase}
+#livane-assembly h3{font:400 clamp(32px,4vw,58px)/1.02 "Libre Caslon Display",Georgia,serif;letter-spacing:-.025em;color:#f4efe6;margin:9px 0}
+#livane-assembly .la-player{display:grid;gap:12px}
+#livane-assembly button{font:500 12px/1.4 Inter,sans-serif;color:#f3e6d2;background:#1c211e;border:1px solid #d6c1a45e;padding:12px 14px;min-height:44px;cursor:pointer;text-transform:none;letter-spacing:normal}
+#livane-assembly button:hover{background:#35362f}#livane-assembly :is(button,a,input):focus-visible{outline:2px solid #e7c68c;outline-offset:4px}
+#livane-assembly .la-player-row{display:flex;align-items:center;justify-content:space-between}
+#livane-assembly #aa-time{font:400 28px/1 "Libre Caslon Display",Georgia,serif;color:#dac4a1}
+#livane-assembly input[type=range]{width:100%;min-height:35px;accent-color:#d3b98c;cursor:ew-resize;margin:0}
+#livane-assembly .la-meter{height:2px;background:#ffffff25}#livane-assembly .la-meter i{display:block;height:2px;width:0;background:#d3b98c}
+#livane-assembly .la-help{color:#a9a69d;font:400 10px/1.5 Inter,sans-serif;letter-spacing:.05em}
+#livane-assembly .la-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:4px}
+#livane-assembly .la-steps button{display:grid;gap:5px;text-align:left;padding:12px 10px;min-height:65px;font-size:11px}
+#livane-assembly .la-steps span{color:#c8b18e;font-size:9px;letter-spacing:.1em}
+#livane-assembly .la-bottom{border-top:1px solid #ffffff20;padding-top:20px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#livane-assembly .la-bottom small{color:#a9a69e;font:400 10px/1.65 Inter,sans-serif;max-width:470px}
+#livane-assembly .la-links{display:flex;gap:14px 20px;flex-wrap:wrap}#livane-assembly .la-links a{color:#e6d0ad;border-bottom:1px solid #d6bb8c80;font:500 11px/1.8 Inter,sans-serif;text-decoration:none}
+@media(max-width:700px){#livane-assembly{padding:42px 5vw}#livane-assembly .la-intro,#livane-assembly .la-controls{grid-template-columns:1fr;gap:17px}#livane-assembly .la-intro{margin:23px 0}#livane-assembly h2{font-size:clamp(46px,12vw,72px)}#livane-assembly .la-stage{aspect-ratio:5/4;min-height:250px}#livane-assembly .la-status{font-size:8px;top:8px;left:8px}#livane-assembly .la-stage-index{display:none}#livane-assembly .la-steps{grid-template-columns:repeat(3,minmax(0,1fr))}#livane-assembly p{font-size:12px}#livane-assembly .la-bottom{gap:12px}}
+</style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-logo"><img src="livane_logo.png" alt=""><div class="intro-line"><i></i></div></div></div>
@@ -86,6 +122,43 @@
   <div class="section-label">01 / Approach</div>
   <div class="statement-grid"><h2>Construction should disappear into the <em>architecture.</em></h2><div class="statement-copy"><p>Livane coordinates finish-stage construction with the discipline of a design studio and the accountability of an installation partner. Tile, stone, bathrooms, kitchens, doors, millwork, floor restoration and exterior surfaces are treated as one visual system rather than isolated trades.</p><a href="about.html" class="line-link">Studio & capability â†—</a></div></div>
 </section>
+
+
+<section id="livane-assembly" aria-labelledby="livane-assembly-title">
+  <div class="la-index"><span>Livane / Interactive craftsmanship</span><span>Material &middot; assembly &middot; finish</span></div>
+  <div class="la-intro"><h2 id="livane-assembly-title">From plan<br><em>to reality.</em></h2><p>See how architectural finishes come together. From site measurements and material preparation to large-format tile, doors, cabinetry and stone, explore one continuous three-dimensional installation study.</p></div>
+  <div class="la-stage" id="aa-viewport">
+    <canvas id="aa-canvas" aria-label="Illustrative interactive 3D construction of a kitchen and architectural finishes"></canvas>
+    <div class="la-status"><i></i><span id="aa-engine">Preparing interactive study</span></div><div class="la-stage-index">LIVANE / MODEL 01</div>
+    <div id="aa-fallback"><img src="/renovation_interior.png" alt="" loading="lazy" decoding="async"><div id="la-fallback-text">The interactive construction model loads as you approach this section.</div></div>
+  </div>
+  <div id="aa-controls" hidden>
+    <div class="la-controls"><div><span id="aa-step">01 / PLAN</span><h3 id="aa-title">Measure &amp; plan.</h3><p id="aa-detail">Establish dimensions, levels and material alignment.</p></div>
+      <div class="la-player"><div class="la-player-row"><button type="button" id="aa-play">Play assembly</button><span id="aa-time">0%</span></div><input type="range" id="aa-scrub" min="0" max="1000" value="0" aria-label="Construction sequence progress"><div class="la-meter" aria-hidden="true"><i id="aa-progress"></i></div><span class="la-help">Scroll to explore, play the sequence or select an installation stage. No scroll locking.</span></div>
+    </div>
+    <div class="la-steps" aria-label="Jump to an installation stage"><button type="button" data-assembly-step="0"><span>01 / PLAN</span>Measure</button><button type="button" data-assembly-step=".12"><span>02 / PREP</span>Fabricate</button><button type="button" data-assembly-step=".35"><span>03 / FLOOR</span>Tile &amp; surface</button><button type="button" data-assembly-step=".53"><span>04 / JOINERY</span>Doors &amp; cabinetry</button><button type="button" data-assembly-step=".74"><span>05 / STONE</span>Fit &amp; finish</button><button type="button" data-assembly-step="1"><span>06 / COMPLETE</span>Finished interior</button></div>
+  </div>
+  <div class="la-bottom"><small>Illustrative 3D construction study by Livane Renovation. Not a completed project photograph or a project-specific installation specification.</small><div class="la-links"><a href="/tile-installation.html">Surfaces</a><a href="/kitchen-remodeling.html">Kitchens</a><a href="/interior-door-installation.html">Doors &amp; millwork</a><a href="/quote.html">Discuss your project &#8599;</a></div></div>
+</section>
+<script>
+(function(){
+ const stage=document.getElementById('aa-viewport');
+ if(!stage)return;
+ let loaded=false;
+ function load(){
+  if(loaded)return;loaded=true;
+  import('/livane-home-assembly-v1.js?v=1').catch(function(){
+   document.getElementById('aa-engine').textContent='Illustrative finish study';
+   document.getElementById('la-fallback-text').textContent='Interactive 3D is unavailable on this device. Explore our installation services below.';
+   document.getElementById('aa-fallback').hidden=false;
+  });
+ }
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;})){observer.disconnect();load();}},{rootMargin:'240px'});
+  observer.observe(stage);
+ }else{load();}
+})();
+</script>
 
 <section class="editorial-work dark">
   <div class="section-top"><span>02 / Selected disciplines</span><a href="renovation.html">All services â†—</a></div>
