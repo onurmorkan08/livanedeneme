@@ -21,8 +21,70 @@
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: analytics });
   }
 
+
+  // Consent-gated business events; fixed labels only, no form values or raw URLs.
+  let businessEventsBound = false;
+  function bindBusinessEvents() {
+    if (businessEventsBound) return;
+    businessEventsBound = true;
+    const canCollect = () => readChoice() === 'granted' &&
+      navigator.globalPrivacyControl !== true && !privateRoute.test(location.pathname) &&
+      !(location.pathname === '/contact' && location.search) &&
+      !document.hidden && typeof window.clarity === 'function';
+    const event = name => { if (canCollect()) window.clarity('event', name); };
+    const route = location.pathname.replace(/\.html$/i, '').replace(/\/$/, '') || '/';
+    const pageType = /^\/(?:v71\/)?blog(?:\/|$)/i.test(route) ? 'blog' :
+      /^\/(?:v71\/)?projects(?:\/|$)/i.test(route) ? 'projects' :
+      /\/(?:quote|contact)$/i.test(route) ? 'inquiry' :
+      /\/thank-you$/i.test(route) ? 'confirmation' :
+      route === '/' || /\/index$/i.test(route) ? 'home' : 'public_content';
+    if (canCollect()) window.clarity('set', 'livane_page_type', pageType);
+    if (pageType === 'confirmation') event('quote_confirmation_page');
+    const startedForms = new WeakSet();
+    const isInquiry = () => /\/(?:quote|contact)(?:\.html)?\/?$/i.test(location.pathname);
+    document.addEventListener('focusin', e => {
+      const form = e.target.closest?.('form');
+      if (form && isInquiry() && canCollect() && !startedForms.has(form)) {
+        startedForms.add(form); event('inquiry_form_started');
+      }
+    }, true);
+    document.addEventListener('submit', e => {
+      if (e.target.matches?.('form') && isInquiry()) event('inquiry_submit_attempt');
+    }, true);
+    document.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (/^tel:/i.test(href)) event('phone_click');
+      else if (/^mailto:/i.test(href)) event('email_click');
+      else if (/^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)\//i.test(href)) event('whatsapp_click');
+      else {
+        let target; try { target = new URL(href, location.href); } catch { return; }
+        if (!['livanerenovation.com','www.livanerenovation.com'].includes(target.hostname)) return;
+        const p = target.pathname;
+        if (/\/(?:quote|contact)(?:\.html)?\/?$/i.test(p)) event('inquiry_cta_click');
+        else if (/\/projects(?:\/|\.html$|$)/i.test(p)) event('project_click');
+        else if (/\/(?:kitchen-remodeling|bathroom-remodeling|tile-installation|interior-door-installation|millwork-installation|marble-restoration|terrazzo-restoration|concrete-polishing|floor-restoration|floor-polishing|epoxy-flooring|patio-remodeling)(?:\.html)?\/?$/i.test(p)) event('service_click');
+      }
+    }, true);
+    const reached = new Set();
+    let pending = false;
+    function measure() {
+      pending = false;
+      if (!canCollect()) return;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max <= 0) return;
+      const percent = 100 * Math.max(0, scrollY) / max;
+      for (const n of [25, 50, 75, 90]) {
+        if (percent >= n && !reached.has(n)) { reached.add(n); event('scroll_' + n); }
+      }
+    }
+    addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(measure); } }, {passive:true});
+    requestAnimationFrame(measure);
+  }
+
   function startClarity() {
-    if (document.getElementById(clarityId)) return;
+    if (document.getElementById(clarityId) || navigator.globalPrivacyControl === true) return;
 
     window.clarity ||= function (...args) {
       (window.clarity.q ||= []).push(args);
@@ -35,6 +97,7 @@
     tag.referrerPolicy = 'origin';
     tag.src = 'https://www.clarity.ms/tag/zstfw32u2f';
     document.head.append(tag);
+    bindBusinessEvents();
   }
 
   function initialize() {
@@ -49,12 +112,12 @@
     preferences.id = 'livane-analytics-preferences';
     preferences.innerHTML = `
       <section id="livane-analytics-options" aria-labelledby="livane-analytics-title" hidden>
-        <h2 id="livane-analytics-title">Optional analytics</h2>
-        <p>We use Microsoft Clarity to understand how visitors use our public pages.
+        <h2 id="livane-analytics-title">Your Website Experience</h2>
+        <p>We use optional analytics cookies to improve your experience and provide better service.
           <a href="/privacy-policy.html">Privacy policy</a></p>
         <div class="livane-analytics-actions">
-          <button type="button" data-analytics-choice="granted">Allow analytics</button>
-          <button type="button" data-analytics-choice="denied">Decline analytics</button>
+          <button type="button" data-analytics-choice="granted">Accept</button>
+          <button type="button" data-analytics-choice="denied">Decline</button>
         </div>
       </section>
       <button type="button" data-analytics-settings aria-controls="livane-analytics-options"
