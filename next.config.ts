@@ -27,11 +27,31 @@ const staticPages = [
 ] as const;
 
 const curatedBlogPages = [
-  "kitchen-remodeling-miami-planning-guide-for-home-renovation-in-miami",
+  "custom-kitchen-cabinets-miami-cost-guide",
+  "mdf-vs-plywood-vs-particleboard-kitchen-cabinets",
+  "frameless-vs-framed-kitchen-cabinets",
+  "kitchen-cabinet-planning-before-installation",
+  "kitchen-cabinet-installation-sequence",
+  "kitchen-island-clearance-guide",
+  "cabinet-fillers-panels-scribes-explained",
+  "cabinet-hardware-hinges-drawer-slides-guide",
+  "condo-kitchen-cabinet-renovation-miami",
+  "kitchen-cabinet-moisture-humidity-south-florida",
+  "countertop-templating-after-cabinet-installation",
+  "custom-vs-semi-custom-stock-kitchen-cabinets",
   "floor-polishing-vs-floor-restoration",
   "terrazzo-restoration-vs-replacement",
   "polished-concrete-vs-epoxy",
   "when-should-old-tile-be-removed",
+] as const;
+
+const legacyCabinetBlogPrefixes = [
+  "cabinet-installation-miami-",
+  "kitchen-cabinets-miami-",
+  "kitchen-remodel-cost-guide-",
+  "kitchen-remodeling-miami-",
+  "kitchen-renovation-miami-",
+  "millwork-installation-miami-",
 ] as const;
 
 const projectPages = [
@@ -43,17 +63,13 @@ const projectPages = [
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      ...legacyCabinetBlogPrefixes.map((prefix) => ({
+        source: `/blog/${prefix}:rest*.html`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
       {
         source: "/lead-radar/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/blog",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-      },
-      {
-        source: "/blog/index.html",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
         source: "/projects/open-plan-office-interior-finish-miami-dade.html",
