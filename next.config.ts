@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       ...legacyCabinetBlogPrefixes.map((prefix) => ({
-        source: `/blog/${prefix}:rest*.html`,
+        source: `/blog/${prefix}:rest`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       })),
       {
