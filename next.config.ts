@@ -10,6 +10,7 @@ const staticPages = [
   "floor-polishing",
   "floor-restoration",
   "interior-door-installation",
+  "kitchen-cabinets",
   "kitchen-remodeling",
   "marble-restoration",
   "materials",
@@ -26,6 +27,7 @@ const staticPages = [
 ] as const;
 
 const curatedBlogPages = [
+  "kitchen-remodeling-miami-planning-guide-for-home-renovation-in-miami",
   "floor-polishing-vs-floor-restoration",
   "terrazzo-restoration-vs-replacement",
   "polished-concrete-vs-epoxy",
@@ -47,14 +49,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
         source: "/blog/index.html",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/blog/:slug*.html",
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
