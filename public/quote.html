@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="./livane_logo.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./livane_logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Request a Quote | Livane Renovation</title>
-  <meta name="description" content="Request a renovation quote from Livane Renovation for tile installation, kitchen remodeling, bathroom remodeling, patio remodeling, floor restoration, and interior finish work across South Florida." />
+  <title>Custom Kitchen Cabinets & Renovation Quote | Livane Renovation</title>
+  <meta name="description" content="Request a custom kitchen cabinetry, cabinet installation or renovation quote from Livane Renovation for Miami-Dade and Broward projects." />
   <meta name="keywords" content="renovation quote Miami, tile installation quote South Florida, kitchen remodeling quote Fort Lauderdale, bathroom remodeling quote Miami, floor restoration quote South Florida" />
   <meta name="author" content="Livane Renovation" />
   <meta name="robots" content="index, follow" />
@@ -201,7 +201,7 @@
     <div class="container">
       <div style="max-width:900px;margin:0 auto 2rem;padding:1.5rem 1.75rem;background:var(--navy-card);border:1px solid var(--border);border-radius:12px;color:rgba(240,244,255,.68);line-height:1.7">
         <strong style="display:block;color:var(--white);margin-bottom:.45rem">What helps us price your project</strong>
-        Share the service needed, approximate square footage, property location, timing, and a short description of current conditions. Photos are helpful for the first review. For complex remodeling, occupied homes, managed properties, or multi-scope work, we may schedule a South Florida site visit before finalizing the proposal. Livane Renovation supports homeowners, property owners, managers, builders, and project teams across Miami-Dade, Fort Lauderdale, and Broward County.
+        For kitchen cabinetry, send the project location, approximate dimensions, property type, appliance information and the cabinet style or finish you are considering. Photos are especially helpful for the first review. For complex remodeling, occupied homes, managed properties, or multi-scope work, we may schedule a South Florida site visit before finalizing the proposal. Livane Renovation supports homeowners, property owners, managers, builders, and project teams across Miami-Dade, Fort Lauderdale, and Broward County.
       </div>
       <div class="qform-layout">
         <form action="https://formsubmit.co/onur@livanerenovation.com" method="POST" id="mainQuoteForm" data-clarity-mask="true">
@@ -231,8 +231,10 @@
               <label class="flabel" for="service">Service Needed</label>
               <select class="fselect" id="service" name="service">
                 <option value="" disabled selected>Select service type</option>
-                <option value="Tile Installation">Tile Installation</option>
+                <option value="Custom Kitchen Cabinets">Custom Kitchen Cabinets</option>
+                <option value="Cabinet Installation">Cabinet Installation</option>
                 <option value="Kitchen Remodeling">Kitchen Remodeling</option>
+                <option value="Tile Installation">Tile Installation</option>
                 <option value="Bathroom Remodeling">Bathroom Remodeling</option>
                 <option value="Patio Remodeling">Patio Remodeling</option>
                 <option value="Floor Polishing & Restoration">Floor Polishing & Restoration</option>
@@ -245,18 +247,45 @@
 
             <div class="fg">
               <label class="flabel" for="projectLocation">Project Location (City)</label>
-              <input class="finput" type="text" id="projectLocation" name="project_location" placeholder="e.g., Miami, Fort Lauderdale">
+              <input class="finput" type="text" id="projectLocation" name="project_location" placeholder="e.g., Miami, Aventura, Fort Lauderdale">
+            </div>
+
+            <div class="fg">
+              <label class="flabel" for="propertyType">Property Type</label>
+              <select class="fselect" id="propertyType" name="property_type">
+                <option value="" disabled selected>Select property type</option>
+                <option value="Condo / Apartment">Condo / Apartment</option>
+                <option value="Single-Family Home">Single-Family Home</option>
+                <option value="Commercial / Managed Property">Commercial / Managed Property</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="fg">
+              <label class="flabel" for="dimensions">Approx. Kitchen / Cabinet Dimensions</label>
+              <input class="finput" type="text" id="dimensions" name="approximate_dimensions" placeholder="e.g., 10 ft wall + 7 ft island">
+            </div>
+
+            <div class="fg">
+              <label class="flabel" for="appliances">Appliance Status</label>
+              <select class="fselect" id="appliances" name="appliance_status">
+                <option value="" disabled selected>Select status</option>
+                <option value="Exact models selected">Exact models selected</option>
+                <option value="Sizes known, models not selected">Sizes known, models not selected</option>
+                <option value="Not selected yet">Not selected yet</option>
+                <option value="Not applicable">Not applicable</option>
+              </select>
             </div>
 
             <div class="fg full-width">
               <label class="flabel" for="message">Project Details / Message</label>
-              <textarea class="ftextarea" id="message" name="message" placeholder="Please describe your project, current surface conditions, and any specific requirements..."></textarea>
+              <textarea class="ftextarea" id="message" name="message" placeholder="For cabinetry: describe the layout, cabinet style/finish, island, appliances, countertop/backsplash scope and any building access requirements..."></textarea>
             </div>
 
           </div>
 
           <div class="fsbumit-wrap">
-            <button type="submit" class="btn-submit">Submit Request</button>
+            <button type="submit" class="btn-submit">Submit Request</button><a href="https://wa.me/14074595565?text=Hi%20Livane%20Renovation%2C%20I%27d%20like%20to%20discuss%20a%20kitchen%20cabinetry%20project." class="btn-submit" style="margin-top:.75rem;text-decoration:none;text-align:center;display:block;background:transparent;border:1px solid rgba(255,255,255,.28)">Send Photos on WhatsApp</a>
             <div class="trust-assurance">
               <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 2C8.6 2 5.5 3 2.5 4v9c0 6.6 6.5 10 9.5 10.5 3-.5 9.5-3.9 9.5-10.5V4C18.5 3 15.4 2 12 2zm-1.8 13.8L6.4 12l1.4-1.4 2.4 2.4 6-6 1.4 1.4-7.4 7.4z"/></svg>
               <span>Share only the project information needed for us to review your request.</span>
@@ -269,7 +298,7 @@
   </section>
 
 
-<div class="quote-knowledge"><div class="container"><div class="quote-grid"><article class="quote-card"><h2>What helps us respond faster</h2><ul><li>Clear photos and approximate square footage</li><li>Project city and property type</li><li>Service needed or scope combination</li><li>Current condition and main problem to solve</li><li>Timing, access limitations and occupancy status</li><li>Any plans, finish schedule or inspiration images</li></ul></article><article class="quote-card"><h2>How Livane reviews a request</h2><p>Small or clear scopes can often start with photos and a preliminary review. Larger remodeling, restoration or multi-scope work may require a site visit, product review or a more detailed scope conversation before final pricing.</p><ul><li>Photo and condition review</li><li>Scope alignment and missing information</li><li>Site review when needed</li><li>Method, material and sequencing definition</li><li>Proposal or next-step response</li></ul></article></div><div class="quote-grid"><article class="quote-card"><h2>Typical service categories clients request</h2><ul><li>Tile and stone installation</li><li>Bathroom and kitchen remodeling</li><li>Patio remodeling and exterior surface work</li><li>Floor polishing, restoration and sealing</li><li>Interior door and millwork installation</li><li>Tenant improvement and project coordination</li></ul></article><article class="quote-card"><h2>Quote page FAQ</h2><details><summary>Can I send a multi-scope project?</summary><p>Yes. If the project includes several related scopes, note each one in the message so the review can be approached as one coordinated package instead of separate isolated requests.</p></details><details><summary>Do I need exact measurements before contacting Livane?</summary><p>No. Approximate square footage helps, but the first message can start with photos, a rough size and a clear description of the work needed.</p></details><details><summary>Do you work outside Miami-Dade and Broward?</summary><p>Selected Palm Beach projects can be considered when the scope, logistics and schedule fit. The strongest core service area remains Miami-Dade and Broward.</p></details></article></div></div></div>
+<div class="quote-knowledge"><div class="container"><div class="quote-grid"><article class="quote-card"><h2>What helps us respond faster</h2><ul><li>Clear photos and approximate square footage</li><li>Project city and property type</li><li>Service needed or scope combination</li><li>Current condition and main problem to solve</li><li>Timing, access limitations and occupancy status</li><li>Any plans, finish schedule or inspiration images</li></ul></article><article class="quote-card"><h2>How Livane reviews a request</h2><p>Small or clear scopes can often start with photos and a preliminary review. Larger remodeling, restoration or multi-scope work may require a site visit, product review or a more detailed scope conversation before final pricing.</p><ul><li>Photo and condition review</li><li>Scope alignment and missing information</li><li>Site review when needed</li><li>Method, material and sequencing definition</li><li>Proposal or next-step response</li></ul></article></div><div class="quote-grid"><article class="quote-card"><h2>Typical service categories clients request</h2><ul><li>Custom kitchen cabinetry and cabinet installation</li><li>Kitchen and bathroom remodeling</li><li>Tile and stone installation</li><li>Patio remodeling and exterior surface work</li><li>Floor polishing, restoration and sealing</li><li>Interior door and millwork installation</li><li>Tenant improvement and project coordination</li></ul></article><article class="quote-card"><h2>Quote page FAQ</h2><details><summary>Can I send a multi-scope project?</summary><p>Yes. If the project includes several related scopes, note each one in the message so the review can be approached as one coordinated package instead of separate isolated requests.</p></details><details><summary>Do I need exact measurements before contacting Livane?</summary><p>No. Approximate square footage helps, but the first message can start with photos, a rough size and a clear description of the work needed.</p></details><details><summary>Do you work outside Miami-Dade and Broward?</summary><p>Selected Palm Beach projects can be considered when the scope, logistics and schedule fit. The strongest core service area remains Miami-Dade and Broward.</p></details></article></div></div></div>
   <!-- ── FOOTER ── -->
   <footer class="site-footer" id="site-footer">
     <div class="container footer-inner">
@@ -277,7 +306,7 @@
         <div class="footer-logo">
           <img src="./livane_logo.png" alt="Livane Renovation" class="site-logo-img" />
         </div>
-        <p class="footer-tagline">Renovation, floor restoration, interior finish work, and exterior surface services for homes, businesses, and managed properties across South Florida.</p>
+        <p class="footer-tagline">Custom kitchen cabinetry, kitchen renovation and architectural finish work for homes, condos and managed properties across South Florida.</p>
       </div>
       <div class="footer-col">
         <p class="footer-col-label">Services</p>
