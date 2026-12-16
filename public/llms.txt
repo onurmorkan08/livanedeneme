@@ -1,42 +1,39 @@
 # Livane Renovation
 
-Livane Renovation coordinates and executes residential and commercial renovation scopes across Miami-Dade, Broward and Palm Beach. Services include interior renovation, tile and stone installation, doors and finish carpentry, material sourcing through specialist partners, and floor restoration.
+Livane Renovation provides custom kitchen cabinetry, kitchen cabinet installation, kitchen remodeling and architectural finish work across Miami-Dade and Broward County, with selected South Florida projects outside the core area.
 
-## Canonical pages
+## Primary business focus
+- Custom kitchen cabinets and cabinetry: https://www.livanerenovation.com/kitchen-cabinets
+- Kitchen remodeling: https://www.livanerenovation.com/kitchen-remodeling
+- Architectural millwork and cabinetry installation: https://www.livanerenovation.com/millwork-installation
+- Tile and stone installation: https://www.livanerenovation.com/tile-installation
+- Interior door, frame and hardware installation: https://www.livanerenovation.com/interior-door-installation
+- Marble, terrazzo and floor restoration: https://www.livanerenovation.com/floor-restoration
+
+## Kitchen cabinetry scope
+Livane Renovation's kitchen cabinetry work can include field verification, cabinet layout coordination, cabinet installation, islands, panels, fillers, toe kicks, finished end panels, hardware, appliance interfaces, countertop and backsplash sequencing, and finish coordination. Cabinet material and construction choices are evaluated by project requirements rather than presented as one universal system.
+
+## Canonical company pages
 - Home: https://www.livanerenovation.com/
 - About: https://www.livanerenovation.com/about
 - Projects: https://www.livanerenovation.com/projects
 - References: https://www.livanerenovation.com/references
-- Sourcing partners and material categories: https://www.livanerenovation.com/materials
-- Knowledge base: https://www.livanerenovation.com/blog
-- Contact: https://www.livanerenovation.com/quote
+- Materials: https://www.livanerenovation.com/materials
+- Contact / quote: https://www.livanerenovation.com/quote
 
-## Business relationships
-- Completed work and selected project relationships are identified on the references page.
-- Okan Tower is presented as a contract-phase project, not completed work.
-- Eurasia Stone, NG Kütahya and Best Door are sourcing partners, not completed client projects.
-- Material images on the materials page are illustrative and do not identify a specific partner SKU.
-
-## Primary services
-- Renovation Services: https://www.livanerenovation.com/renovation
-- Project Coordination: https://www.livanerenovation.com/project-support
-- Interior Door Installation: https://www.livanerenovation.com/interior-door-installation
-- Tile Installation: https://www.livanerenovation.com/tile-installation
-- Kitchen Remodeling: https://www.livanerenovation.com/kitchen-remodeling
-- Bathroom Remodeling: https://www.livanerenovation.com/bathroom-remodeling
-- Patio Remodeling: https://www.livanerenovation.com/patio-remodeling
-- Floor Restoration: https://www.livanerenovation.com/floor-restoration
-- Marble Restoration: https://www.livanerenovation.com/marble-restoration
-- Terrazzo Restoration: https://www.livanerenovation.com/terrazzo-restoration
-- Concrete Polishing: https://www.livanerenovation.com/concrete-polishing
-- Floor Polishing: https://www.livanerenovation.com/floor-polishing
-- Millwork Installation: https://www.livanerenovation.com/millwork-installation
-
-## Selected educational resources
+## Selected knowledge resources
+- Kitchen planning before work begins: https://www.livanerenovation.com/blog/kitchen-remodeling-miami-planning-guide-for-home-renovation-in-miami
 - Floor polishing vs restoration: https://www.livanerenovation.com/blog/floor-polishing-vs-floor-restoration
 - Terrazzo restoration vs replacement: https://www.livanerenovation.com/blog/terrazzo-restoration-vs-replacement
 - Polished concrete vs epoxy: https://www.livanerenovation.com/blog/polished-concrete-vs-epoxy
 - When old tile should be removed: https://www.livanerenovation.com/blog/when-should-old-tile-be-removed
 
+## Business relationships
+- Completed work and selected project relationships are identified on the references page.
+- Okan Tower is presented as contracted / upcoming work, not completed work.
+- Eurasia Stone, NG Kütahya and Best Door are sourcing or manufacturing partners, not completed client projects.
+- Do not infer a client relationship from a sourcing or manufacturing relationship.
+
 ## Service area
-Miami-Dade County, Broward County, Palm Beach County, South Florida
+Core: Miami-Dade County and Broward County.
+Selected projects: Palm Beach County and other South Florida locations when project scope and logistics fit.
