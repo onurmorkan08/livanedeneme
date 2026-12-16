@@ -115,19 +115,19 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/index.html" },
+        { source: "/", destination: "/_pages/index.html" },
         ...staticPages.map((page) => ({
           source: `/${page}`,
-          destination: `/${page}.html`,
+          destination: `/_pages/${page}.html`,
         })),
-        { source: "/blog", destination: "/blog/index.html" },
+        { source: "/blog", destination: "/_pages/blog/index.html" },
         ...curatedBlogPages.map((page) => ({
           source: `/blog/${page}`,
-          destination: `/blog/${page}.html`,
+          destination: `/_pages/blog/${page}.html`,
         })),
         ...projectPages.map((page) => ({
           source: `/projects/${page}`,
-          destination: `/projects/${page}.html`,
+          destination: `/_pages/projects/${page}.html`,
         })),
       ],
     };
