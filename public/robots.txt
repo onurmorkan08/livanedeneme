@@ -13,7 +13,22 @@ Allow: /
 Disallow: /api/
 Disallow: /lead-radar
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /lead-radar
+
 User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /lead-radar
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /lead-radar
+
+User-agent: Claude-User
 Allow: /
 Disallow: /api/
 Disallow: /lead-radar
@@ -29,6 +44,11 @@ Disallow: /api/
 Disallow: /lead-radar
 
 User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /lead-radar
+
+User-agent: GoogleOther
 Allow: /
 Disallow: /api/
 Disallow: /lead-radar
