@@ -370,3 +370,85 @@
 @media(prefers-reduced-motion:reduce) {
   .intro::before,.intro::after {display:block;animation:none!important;will-change:auto;}
 }
+
+
+/* LIVANE HOMEPAGE CONTACT + MOBILE MENU */
+.nav-contact{
+  background:#f4f1ea;
+  color:#0b0b0b;
+  border-color:#f4f1ea;
+  font-weight:500;
+  padding:12px 18px;
+  transition:background .25s,color .25s,transform .25s,border-color .25s;
+}
+.nav-contact:hover{background:#fff;color:#080808;transform:translateY(-1px);border-color:#fff}
+.nav-quote-mobile{display:none}
+.menu-btn{cursor:pointer;z-index:1003}
+.menu-btn span{transition:transform .25s ease,opacity .25s ease}
+.home-menu-open .menu-btn span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.home-menu-open .menu-btn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.home-mobile-menu{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(7,9,13,.98);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .28s ease,visibility .28s ease;
+  padding:112px 24px 28px;
+}
+.home-mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto}
+.home-mobile-menu-inner{height:100%;display:flex;flex-direction:column;max-width:720px;margin:0 auto}
+.home-mobile-menu-label{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#777;border-bottom:1px solid #252525;padding-bottom:14px}
+.home-mobile-menu nav{display:flex;flex-direction:column}
+.home-mobile-menu nav a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 0;border-bottom:1px solid #252525;
+  font-family:"Libre Caslon Display",Georgia,serif;
+  font-size:clamp(29px,8vw,48px);letter-spacing:-.035em;line-height:1;
+}
+.home-mobile-menu nav a span{font-family:Inter,Arial,sans-serif;font-size:8px;letter-spacing:.16em;color:#666}
+.home-mobile-contact{margin-top:auto;padding-top:24px;display:grid;gap:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.home-mobile-contact-primary{
+  display:flex!important;align-items:center;justify-content:space-between;
+  background:#f4f1ea;color:#0b0b0b;padding:17px 18px!important;
+  border:0!important;font-family:Inter,Arial,sans-serif!important;
+  font-size:10px!important;letter-spacing:.13em!important;margin-bottom:7px;
+}
+.hero-micro-actions{display:flex;align-items:center;gap:12px}
+.hero-contact-cta{
+  border:1px solid rgba(255,255,255,.9)!important;
+  background:rgba(8,8,8,.45);
+  backdrop-filter:blur(8px);
+  padding:11px 15px!important;
+  border-radius:999px;
+  color:#fff;
+}
+.hero-reference-link{opacity:.78}
+body.home-menu-open{overflow:hidden}
+
+@media(max-width:900px){
+  .nav-quote-mobile{
+    display:block;position:absolute;left:20px;top:50%;transform:translateY(-50%);
+    z-index:1003;border:1px solid rgba(255,255,255,.75);border-radius:999px;
+    padding:8px 11px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .nav-login-mobile{display:none!important}
+  .nav .menu-btn{z-index:1003}
+  .hero-micro-actions{gap:8px}
+  .hero-contact-cta{padding:9px 12px!important}
+}
+@media(max-width:560px){
+  .nav-quote-mobile{left:16px;padding:7px 9px;font-size:7px}
+  .nav .menu-btn{right:16px!important}
+  .home-mobile-menu{padding:96px 20px 22px}
+  .home-mobile-menu nav a{padding:13px 0;font-size:clamp(27px,8.2vw,40px)}
+  .hero-v71 .hero-micro{
+    align-items:flex-end!important;
+  }
+  .hero-v71 .hero-micro>span{display:none}
+  .hero-micro-actions{width:100%;justify-content:space-between}
+  .hero-contact-cta{
+    font-size:8px!important;letter-spacing:.14em!important;
+    background:#f4f1ea;color:#0b0b0b;border-color:#f4f1ea!important;
+    padding:11px 14px!important;
+  }
+  .hero-reference-link{font-size:7px!important}
+}
