@@ -40,16 +40,42 @@ body.home-hero-brand-hidden > .nav .brand{opacity:0}
   <a href="/" class="brand"><img src="livane_logo.png" alt="Livane Renovation"></a>
   <div class="nav-note">Custom cabinetry / South Florida</div>
   <nav class="nav-links"><a href="/renovation">Services</a><a href="/projects">Projects</a><a href="/materials">Materials</a><a href="/references">References</a><a href="/about">Studio</a><a href="/lead-radar/login" rel="nofollow" class="nav-staff-login">Login</a></nav>
-  <a class="nav-login-mobile" href="/lead-radar/login" rel="nofollow" aria-label="Staff login">Login</a>
-  <a class="nav-contact" href="/quote">Discuss a project â†—</a>
-  <button class="menu-btn" aria-label="Menu"><span></span><span></span></button>
+  <a class="nav-quote-mobile" href="/quote">Contact</a>
+  <a class="nav-contact" href="/quote">Contact / Quote ↗</a>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="home-mobile-menu" aria-expanded="false"><span></span><span></span></button>
 </header>
+<div class="home-mobile-menu" id="home-mobile-menu" aria-hidden="true">
+  <div class="home-mobile-menu-inner">
+    <div class="home-mobile-menu-label">Livane Renovation / South Florida</div>
+    <nav aria-label="Mobile navigation">
+      <a href="/kitchen-cabinets">Custom Kitchen Cabinets <span>01</span></a>
+      <a href="/kitchen-remodeling">Kitchen Remodeling <span>02</span></a>
+      <a href="/renovation">Services <span>03</span></a>
+      <a href="/projects">Projects <span>04</span></a>
+      <a href="/materials">Materials <span>05</span></a>
+      <a href="/references">References <span>06</span></a>
+      <a href="/about">Studio <span>07</span></a>
+    </nav>
+    <div class="home-mobile-contact">
+      <a class="home-mobile-contact-primary" href="/quote">Contact Livane / Request a Quote ↗</a>
+      <a href="tel:+14074595565">+1 407 459 5565</a>
+      <a href="mailto:onur@livanerenovation.com">onur@livanerenovation.com</a>
+      <a href="/lead-radar/login" rel="nofollow">Staff login</a>
+    </div>
+  </div>
+</div>
 <main>
 <section class="hero hero-v71">
   <div class="hero-photo"><img src="hero_v71_livane_collage.png" alt="Livane Renovation artistic architectural collage hero"></div>
   <div class="hero-overlay hero-overlay--collage"></div>
   <div class="hero-ruler hero-ruler--minimal"><span>Livane / V7.1</span><span>Custom cabinetry / South Florida</span><span>Material · detail · finish</span></div>
-  <div class="hero-micro"><span>Selected references and partners continue below.</span><a href="/references">Open full references â†—</a></div>
+  <div class="hero-micro">
+    <span>Custom cabinetry · kitchen renovation · architectural finishes</span>
+    <div class="hero-micro-actions">
+      <a class="hero-contact-cta" href="/quote">Start a project ↗</a>
+      <a class="hero-reference-link" href="/references">References ↗</a>
+    </div>
+  </div>
 </section>
 
 <section class="reference-marquee" aria-labelledby="ref-marquee-title">
@@ -227,6 +253,25 @@ body.home-hero-brand-hidden > .nav .brand{opacity:0}
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)active.add(e.target);else{active.delete(e.target);reset(e.target)}});request();},{rootMargin:'80px'});
  observer.observe(plan);observer.observe(materials);
  addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});
+})();
+</script>
+<script id="home-mobile-menu-script">
+(function(){
+  const button=document.querySelector('.menu-btn');
+  const menu=document.getElementById('home-mobile-menu');
+  if(!button||!menu)return;
+  const links=menu.querySelectorAll('a');
+  function setOpen(open){
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',String(!open));
+    button.setAttribute('aria-expanded',String(open));
+    button.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.classList.toggle('home-menu-open',open);
+  }
+  button.addEventListener('click',()=>setOpen(!menu.classList.contains('open')));
+  links.forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+  addEventListener('resize',()=>{if(innerWidth>900)setOpen(false);},{passive:true});
 })();
 </script>
 <script id="home-hero-brand-fix">
