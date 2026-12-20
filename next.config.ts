@@ -3,9 +3,7 @@ import type { NextConfig } from "next";
 const staticPages = [
   "about",
   "bathroom-remodeling",
-  "carpet-installation",
   "concrete-polishing",
-  "epoxy-flooring",
   "exterior",
   "floor-polishing",
   "floor-restoration",
@@ -45,7 +43,6 @@ const curatedBlogPages = [
   "custom-vs-semi-custom-stock-kitchen-cabinets",
   "floor-polishing-vs-floor-restoration",
   "terrazzo-restoration-vs-replacement",
-  "polished-concrete-vs-epoxy",
   "when-should-old-tile-be-removed",
 ] as const;
 
@@ -60,7 +57,6 @@ const legacyCabinetBlogPrefixes = [
 
 const projectPages = [
   "commercial-corridor-door-replacement-fort-lauderdale",
-  "high-rise-office-carpet-tile-fort-lauderdale",
   "worn-concrete-floor-polishing-south-florida",
 ] as const;
 
@@ -95,6 +91,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/carpet-installation", destination: "/renovation", permanent: true },
+      { source: "/carpet-installation.html", destination: "/renovation", permanent: true },
+      { source: "/_pages/carpet-installation.html", destination: "/renovation", permanent: true },
+      { source: "/epoxy-flooring", destination: "/floor-restoration", permanent: true },
+      { source: "/epoxy-flooring.html", destination: "/floor-restoration", permanent: true },
+      { source: "/_pages/epoxy-flooring.html", destination: "/floor-restoration", permanent: true },
+      { source: "/blog/polished-concrete-vs-epoxy", destination: "/concrete-polishing", permanent: true },
+      { source: "/blog/polished-concrete-vs-epoxy.html", destination: "/concrete-polishing", permanent: true },
+      { source: "/_pages/blog/polished-concrete-vs-epoxy.html", destination: "/concrete-polishing", permanent: true },
+      { source: "/projects/high-rise-office-carpet-tile-fort-lauderdale", destination: "/projects", permanent: true },
+      { source: "/projects/high-rise-office-carpet-tile-fort-lauderdale.html", destination: "/projects", permanent: true },
+      { source: "/_pages/projects/high-rise-office-carpet-tile-fort-lauderdale.html", destination: "/projects", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/contact", destination: "/quote", permanent: true },
       { source: "/lead-radar.html", destination: "/lead-radar/login", permanent: true },
