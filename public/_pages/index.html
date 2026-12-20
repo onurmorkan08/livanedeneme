@@ -8,12 +8,100 @@
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://www.livanerenovation.com/">
 <script src="/analytics-consent.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.livanerenovation.com/#localbusiness","name":"Livane Renovation","url":"https://www.livanerenovation.com/","telephone":"+1-407-459-5565","email":"onur@livanerenovation.com","sameAs":["https://www.linkedin.com/company/livanerenovation","https://www.thumbtack.com/fl/miami/carpet-cleaning/livane-renovation/service/564559787159347201"],"areaServed":["Miami","North Miami","Aventura","Miami Beach","Sunny Isles Beach","Miami-Dade County","Broward County","South Florida"],"serviceType":["Renovation and Remodeling","Kitchen Remodeling","Custom Kitchen Cabinets","Kitchen Cabinetry","Cabinet Installation","Bathroom Remodeling","Architectural Millwork","Tile and Stone Installation","Interior Door Installation","Floor and Stone Restoration"],"description":"Livane Renovation is a South Florida renovation company with a strong focus on kitchen remodeling and custom cabinetry, supported by architectural millwork, tile and stone, interior doors, bathroom remodeling and specialty finish work across Miami-Dade and Broward."}</script>
+<link rel="preload" as="image" href="/story75/logo.png" fetchpriority="high">
+<link rel="preload" as="image" media="(max-aspect-ratio:6/5)" href="/assets/livane-material-intro-mobile.webp">
+<link rel="preload" as="image" media="(aspect-ratio > 6/5)" href="/assets/livane-material-intro-desktop.webp">
 <meta name="theme-color" content="#120f0c">
 <link rel="preload" as="image" href="/story75/r175.jpg">
 <link rel="preload" as="image" href="/story75/r147.jpg">
 <link rel="stylesheet" href="/story75/home.css">
+<style>
+#arrival[hidden]{display:none}
+#arrival{position:fixed;inset:0;overflow:hidden;z-index:9999;isolation:isolate;touch-action:pan-y pinch-zoom;--sign:min(43vw,78vh,760px);--grain:url('/assets/livane-material-intro-desktop.webp')}
+#arrival .stone-face{position:absolute;top:0;bottom:0;width:50.08%;overflow:hidden;will-change:transform}
+#arrival .stone-face:first-child{left:0}
+#arrival .stone-face:nth-child(2){right:0}
+#arrival .finish-panel{position:absolute;top:0;bottom:0;width:199.68%;left:0;background:#bca68c var(--grain) center / 100% 100% no-repeat;isolation:isolate}
+#arrival .stone-face:nth-child(2) .finish-panel{left:auto;right:0}
+#arrival .finish-panel:before,#arrival .finish-panel:after{content:"";position:absolute;mix-blend-mode:multiply;transform-origin:95% 10%;background:center / 100% 100% no-repeat}
+#arrival .finish-panel:before{background-image:url('/assets/livane-leaf-canopy-top.webp');width:87%;height:46%;top:-5%;right:-3%;opacity:.74;animation:livaneLight 4.1s ease-in-out -1s infinite alternate}
+#arrival .finish-panel:after{background-image:url('/assets/livane-leaf-canopy-side.webp');width:31%;height:82%;top:20%;right:-4%;opacity:.61;animation:livaneLight 3.7s ease-in-out -.52s infinite alternate-reverse}
+@keyframes livaneLight{0%{transform:translate3d(-.8%,-1.4%,0) rotate(-2deg)}40%{transform:translate3d(.45%,.15%,0) rotate(.8deg)}64%{transform:translate3d(-.32%,.65%,0) rotate(-.2deg)}100%{transform:translate3d(1.2%,1.4%,0) rotate(2deg)}}
+#arrival .signature{position:absolute;left:50%;top:48%;width:var(--sign);transform:translate(-50%,-50%)}
+#arrival .signature img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 0 #dcc7aa) drop-shadow(-1px 1.4px 0 #ac9170) drop-shadow(-3px 5px 4px #482e158f) drop-shadow(-7px 11px 8px #50361f4d)}
+#arrival .gauge{position:absolute;left:50%;top:calc(100% + clamp(25px,5.5vh,64px));width:70%;height:clamp(4px,.42vw,7px);transform:translateX(-50%);border-radius:20px;background:#5b402c45;box-shadow:0 1px 0 #fff7ed80,inset 0 1px 3px #3f210d55;overflow:hidden}
+#arrival .gauge i{display:block;width:100%;height:100%;background:linear-gradient(#fffdf5,#edd7b3);border-radius:inherit;transform-origin:left;transform:scaleX(.012);animation:livaneFill 1.52s cubic-bezier(.39,.05,.22,1) forwards}
+@keyframes livaneFill{to{transform:scaleX(.93)}}
+.arriving .word img{visibility:hidden}
+.arriving .word span,.arriving .welcome,.arriving .explore,.arriving #mast{opacity:0}
+@media(max-aspect-ratio:6/5){
+ #arrival{--sign:min(64vw,63vh,540px);--grain:url('/assets/livane-material-intro-mobile.webp')}
+ #arrival .signature{top:46%}
+ #arrival .gauge{width:73%;height:4px;top:calc(100% + clamp(22px,4.5svh,40px))}
+ #arrival .finish-panel:before{width:138%;height:33%;top:-3%;right:-6%}
+ #arrival .finish-panel:after{width:52%;height:65%;top:34%;right:-5%}
+}
+@media(prefers-reduced-motion:reduce){#arrival{display:none}}
+</style>
 </head>
 <body>
+<div id="arrival" hidden aria-hidden="true">
+  <div class="stone-face"><div class="finish-panel"></div></div>
+  <div class="stone-face"><div class="finish-panel"></div></div>
+  <div class="signature"><img src="/story75/logo.png" width="736" height="266" fetchpriority="high" alt=""><div class="gauge"><i></i></div></div>
+</div>
+<script>
+;(() => {
+ const cover=document.getElementById('arrival'),root=document.documentElement
+ if(!cover || !cover.animate || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || scrollY>0 || performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+   cover?.remove()
+   return
+ }
+ const on=new AbortController(),once={signal:on.signal,passive:true}
+ let done=false,departing=false,ready=false,minTime=false
+ const tracks=[]
+ function dismiss(){
+   if(done)return
+   done=true
+   on.abort()
+   root.classList.remove('arriving')
+   cover.remove()
+   for(const track of tracks)track.cancel()
+ }
+ const run=(el,keys,time,delay=0,easing='cubic-bezier(.65,0,.18,1)')=>{
+   const a=el.animate(keys,{duration:time,delay,easing,fill:'both'})
+   tracks.push(a)
+   return a
+ }
+ function depart(){
+   if(done||departing||!minTime||!ready)return
+   departing=true
+   const logo=cover.querySelector('img'),target=document.querySelector('.word img')
+   if(!target||scrollY>0||!logo.naturalWidth)return dismiss()
+   const a=logo.getBoundingClientRect(),b=target.getBoundingClientRect()
+   if(!a.width||!b.width||!b.height)return dismiss()
+   const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2
+   const bar=cover.querySelector('.gauge')
+   run(bar.firstElementChild,[{transform:getComputedStyle(bar.firstElementChild).transform},{transform:'scaleX(1)'}],185)
+   run(bar,[{opacity:1},{opacity:0}],190,190)
+   for(const [index,leaf] of [...cover.querySelectorAll('.stone-face')].entries()){
+     run(leaf,[{transform:'translateX(0)'},{transform:'translateX('+(index?101:-101)+'%)'}],835,280)
+   }
+   run(logo,[{transform:'none',filter:getComputedStyle(logo).filter},{transform:'translate3d('+x+'px,'+y+'px,0) scale('+b.width/a.width+')',filter:'drop-shadow(0 6px 15px #160b0766)'}],810,250)
+   for(const node of document.querySelectorAll('.word span,.welcome,.explore,#mast')){
+     run(node,[{opacity:0},{opacity:1}],420,715,'ease-out')
+   }
+   setTimeout(dismiss,1145)
+ }
+ setTimeout(dismiss,3650)
+ for(const event of ['pointerdown','wheel','keydown','scroll','pagehide','hashchange'])window.addEventListener(event,dismiss,once)
+ window.addEventListener('livane:painted',()=>{ready=true;depart()},once)
+ setTimeout(()=>{minTime=true;depart()},1390)
+ setTimeout(()=>{ready=true;depart()},2230)
+ root.classList.add('arriving')
+ cover.hidden=false
+})()
+</script>
 <header id="mast">
 <a href="#start" class="brand" aria-label="Livane Renovation home"><img alt="Livane" src="/story75/logo.png"><span>Renovation</span></a>
 <nav aria-label="Main navigation"><a href="#wall">Kitchens</a><a href="#living">Interiors</a><a href="#bath">Baths</a><a href="#services">Services</a><a href="/projects">Projects</a></nav>
@@ -26,7 +114,7 @@
 <canvas id="space" aria-hidden="true"></canvas>
 <div id="scrim"></div>
 <div class="opening">
-<div class="word"><img alt="Livane" src="/story75/logo.png"><span>Renovation</span></div>
+<div class="word"><img style="aspect-ratio:736/266" alt="Livane" src="/story75/logo.png"><span>Renovation</span></div>
 <div class="welcome"><h1>Kitchen remodeling in Miami</h1><p>From custom cabinets and stone islands to complete home and condo renovations, we serve Miami-Dade and Broward.</p><div class="actions"><a class="action" href="https://wa.me/14074595565?text=Hi%20Onur%2C%20I%E2%80%99m%20interested%20in%20a%20kitchen%20renovation.%20Can%20I%20send%20you%20a%20photo%20to%20discuss%20an%20estimate%3F" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9.5 9.5 0 1 1 3.2 3L2 21.7Z"/><path fill="currentColor" stroke="none" d="M8.1 6.8c.4-.2 1-.3 1.2.2l1 2.2c.2.4 0 .6-.2.9l-.6.7c-.3.3 0 .6.2 1a8.1 8.1 0 0 0 3.4 2.8c.5.2.7.2.9-.1l.9-1.1c.2-.2.5-.2.8-.1l2.2 1.1c.4.2.3 1 .1 1.4-.5 1.3-2.1 1.9-3.5 1.5-3.3-.9-6.6-3.9-7.6-6.8-.6-1.8.3-3.2 1.2-3.7Z"/></svg>Chat on WhatsApp</a><a class="call" href="tel:+14074595565"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3H4C2.6 3 2 4 2.3 5.6a19 19 0 0 0 16 16c1.6.3 2.7-.3 2.7-2v-3c0-1.4-1-1.6-2-1.8l-3.2-.9c-.6-.2-1 0-1.5.4l-1.5 1.4a14 14 0 0 1-5-5l1.6-1.6c.4-.5.4-1 .2-1.7L8.7 4.3C8.4 3.3 8 3 7 3Z"/></svg>Call now</a></div></div>
 <a href="#wall" class="explore"><span class="desktop">Scroll to build the kitchen</span><span class="touch">Swipe up to build the kitchen</span><i></i></a>
 </div>
@@ -70,5 +158,5 @@
 </main>
 <dialog id="panel"><button class="close" aria-label="Close">Close &nbsp; ×</button><div id="inside"></div></dialog>
 <template id="estimate"><span class="label">Livane Renovation</span><h2>Tell us about<br>your project.</h2><p>Choose a room and tell Onur what you’d like to change. You can attach photos in WhatsApp or email.</p><div class="fields"><label>Project<select name="service"></select></label><label>City or neighborhood <small>Optional</small><input name="city" maxlength="80" placeholder="e.g. Aventura" autocomplete="address-level2"></label><label>What would you change? <small>Optional</small><textarea name="idea" rows="3" maxlength="500" placeholder="I’d like more prep space and seating for two."></textarea></label></div><div class="sendways"><a class="action" target="_blank" rel="noopener noreferrer" id="sendwa"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9.5 9.5 0 1 1 3.2 3L2 21.7Z"/><path fill="currentColor" stroke="none" d="M8.1 6.8c.4-.2 1-.3 1.2.2l1 2.2c.2.4 0 .6-.2.9l-.6.7c-.3.3 0 .6.2 1a8.1 8.1 0 0 0 3.4 2.8c.5.2.7.2.9-.1l.9-1.1c.2-.2.5-.2.8-.1l2.2 1.1c.4.2.3 1 .1 1.4-.5 1.3-2.1 1.9-3.5 1.5-3.3-.9-6.6-3.9-7.6-6.8-.6-1.8.3-3.2 1.2-3.7Z"/></svg>Continue on WhatsApp</a><a id="sendmail">Draft an email</a></div><small class="notice">You can review your message before sending it.</small><a class="direct" href="tel:+14074595565"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3H4C2.6 3 2 4 2.3 5.6a19 19 0 0 0 16 16c1.6.3 2.7-.3 2.7-2v-3c0-1.4-1-1.6-2-1.8l-3.2-.9c-.6-.2-1 0-1.5.4l-1.5 1.4a14 14 0 0 1-5-5l1.6-1.6c.4-.5.4-1 .2-1.7L8.7 4.3C8.4 3.3 8 3 7 3Z"/></svg>Call Onur &nbsp; 407 459 5565</a><a class="webquote" href="/quote">Use our online quote form</a></template>
-<script src="/story75/space.js"></script><script src="/story75/home.js"></script>
+<script src="/story75/space.js"></script><script src="/story75/home.js?v=75b"></script>
 </body></html>

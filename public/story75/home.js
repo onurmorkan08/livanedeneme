@@ -95,6 +95,7 @@ resize();pos=goal
  await Promise.all(sourceNames.map(async key=>{let x=new Image();x.src='/story75/'+key+'.jpg';await x.decode();media[key]=x}))
  prepare(media,(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a})
  cn.classList.add("ready");paintable=true;dirty=true;go()
+ requestAnimationFrame(()=>window.dispatchEvent(new Event('livane:painted')))
 })().catch(()=>{document.body.classList.add('still')})
 const topics=[
  ['Custom cabinetry','custom cabinetry','I need storage for small appliances and pantry items.'],
