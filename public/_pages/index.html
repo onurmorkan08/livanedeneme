@@ -31,7 +31,21 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .nav .brand{width:100px;display:none}.nav .brand img{width:100%}.nav.branded .brand{display:block}.nav.branded .nav-note{display:none}.nav.scrolled .nav-note{opacity:0}.nav.branded .brand{animation:brandIn .3s both}@keyframes brandIn{from{opacity:0}to{opacity:1}}
 .nav-note,.nav-contact,.nav-links,.footline,.line-link,.section-top,.reference-marquee-label,.touch{font:450 clamp(10px,.72vw,13px)/1.45 var(--sans);text-transform:uppercase;letter-spacing:.155em}
 .nav-note{color:#f5f0e7}.nav-note span{margin:0 .45em;color:#ddd1ba}
-.nav-contact{padding:11px 17px;background:#12131420;border-color:#f5eedb88;line-height:1.4;white-space:nowrap}.nav-links{gap:2vw;color:white}.nav-contact .short{display:none}
+.nav-links{gap:2vw;color:white}
+.contact-tools{display:flex;align-items:center;gap:clamp(14px,1.7vw,30px)}
+.contact-tools svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.direct-call{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;color:#fff7ec;font-size:clamp(12px,.9vw,15px);font-weight:500;letter-spacing:.045em;text-shadow:0 1px 6px #000}
+.direct-call svg{filter:drop-shadow(0 1px 3px #0008)}
+.reach{position:relative}
+.nav .nav-contact{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 19px;cursor:pointer;list-style:none;white-space:nowrap;border:0;background:#f3e8d5;color:#111720;font-weight:650;font-size:11px;letter-spacing:.13em;transition:background .2s;box-shadow:0 2px 15px #07090a26}
+.nav-contact::-webkit-details-marker{display:none}.nav-contact:focus-visible{outline:2px solid white;outline-offset:4px}
+.nav-contact svg{width:14px;height:14px}.reach[open] .nav-contact svg{transform:rotate(180deg)}
+.nav-contact:hover,.reach[open] .nav-contact{background:#fff8ed}
+.reach-links{position:absolute;right:0;top:calc(100% + 9px);width:min(306px,88vw);padding:5px 18px;background:#121921;color:#f6ecdc;border:1px solid #f0e4cb45;box-shadow:0 14px 38px #06090d45;border-radius:12px;max-height:calc(100svh - 86px);overflow:auto;overscroll-behavior:contain}
+.reach-links a{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-size:15px;line-height:1.4;gap:10px}
+.reach-links a+a{border-top:1px solid #f3e8d52e}.reach-links strong{margin-left:.35em;font-weight:500}.reach-links a span:last-child{font-size:18px;color:#decbad}
+.nav .reach-links a:hover{color:#fff;opacity:1}.reach-links a:hover span:last-child{color:white}.reach-links a:focus-visible{outline-offset:-1px}
+@media(max-width:1190px){.direct-call span{display:none}.contact-tools{gap:6px}.nav{gap:2vw}}
 .nav a:hover,.line-link:hover,.footline a:hover{opacity:.74}
 .mobile-nav[hidden]{display:none}.mobile-nav{display:grid;align-content:start;z-index:997;position:fixed;inset:64px 0 0;background:#10161ff7;backdrop-filter:blur(10px);padding:5vw 7vw 15vw;overflow:auto;overscroll-behavior:contain}
 .mobile-nav a{padding:.38em 0;font:400 clamp(26px,4.3svh,41px)/1.1 var(--book);border-bottom:1px solid #ffffff27}
@@ -94,13 +108,17 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .closing{min-height:0;padding:7vw var(--pad);background:#171a1b var(--inktexture) center/650px;color:var(--soft)}.closing h2{font-size:clamp(54px,8.3vw,172px);line-height:.89}.closing em{color:#e6d6c1}.touch{display:flex;gap:28px;margin-top:2.5rem}.touch a{font-size:12px;border-bottom:1px solid;padding-bottom:5px}
 .round-link{border-color:#eee8da99;font-size:11px}
 footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-items:center}.footer-meta{color:#c3c7cc;font-size:11px}.footer-nav{font-size:10px}
-@media(max-width:1080px){.nav-note{font-size:9px}.nav{gap:2vw}.nav-links{gap:1.55vw}.nav-links,.nav-contact{font-size:9px}.nav-contact{padding:10px 12px}}
+@media(max-width:1080px){.nav-note{font-size:9px}.nav-links{gap:1.55vw}.nav-links{font-size:9px}.nav .nav-contact{padding:0 14px;font-size:10px}}
 @media(max-width:900px){
 .nav{height:64px;justify-content:space-between!important;padding:0 6vw!important}.nav .brand{display:none!important}.nav .nav-note{display:none}.nav.branded .brand{display:block!important}
-.nav .brand img{width:88px!important}.nav .nav-contact{display:block;border:none;background:none;padding:12px 0;font-size:10px}.nav-contact .full{display:none}.nav-contact .short{display:inline}.nav .menu-btn{right:5vw!important}
+.nav .brand img{width:88px!important}.nav .nav-contact{padding:0 clamp(11px,3.4vw,17px);gap:7px;font-size:10px;letter-spacing:.11em}.nav-contact .full{display:none}.nav .menu-btn{right:5vw!important}
+.contact-tools{display:contents}.reach-links{left:0;right:auto;top:calc(100% + 8px)}
+.nav .direct-call{position:absolute;right:calc(5vw + 47px);top:50%;transform:translateY(-50%)}
+.direct-call svg{width:20px;height:20px}
 .footline{font-size:9px}.footline>span{letter-spacing:.12em}
 .service-list a{grid-template-columns:1fr 20px;gap:5px}.service-list i{grid-column:1}.service-list b{grid-column:2;grid-row:1}.closing-copy{display:flex;align-items:center}.round-link{margin:0}
 }
+@media(max-width:359px){.nav .nav-contact{font-size:9px;gap:4px;padding:0 9px}.nav .brand img{width:78px!important}.nav .direct-call{right:calc(5vw + 43px)}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
 :root{--pad:7vw}
 #opening{min-height:520px}.agency{font-size:10px;letter-spacing:.48em}.footline{bottom:4.5%;left:var(--pad);right:var(--pad);grid-template-columns:1fr auto;align-items:end}.footline span{display:none}.footline .descend{justify-self:start;flex-direction:row-reverse;font-size:9px}.footline>a:last-child{font-size:9px}
@@ -133,7 +151,21 @@ footer{padding-block:36px}.footer-nav{margin-top:10px}
   <a class="brand" href="#top" aria-label="Livane Renovation home"><img alt="Livane Renovation" src="/story75/logo.png"></a>
   <div class="nav-note">Architectural renovation <span>/</span> South Florida</div>
   <nav aria-label="Main navigation" class="nav-links"><a href="#services">Services</a><a href="/projects">Projects</a><a href="/materials">Materials</a><a href="#references">References</a><a href="/about">Studio</a></nav>
-  <a class="nav-contact" href="/quote"><span class="full">Discuss a project</span><span class="short">Contact</span> &nbsp;↗</a>
+  <div class="contact-tools">
+    <a class="direct-call" href="tel:+14074595565" aria-label="Call Livane Renovation at (407) 459-5565">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.7 3H4.3a1.7 1.7 0 0 0-1.7 1.9c.8 8.8 7.7 15.7 16.5 16.5a1.7 1.7 0 0 0 1.9-1.7v-2.5c0-.9-.5-1.5-1.3-1.7l-3.4-1a1.7 1.7 0 0 0-1.7.5l-1.4 1.4a15.1 15.1 0 0 1-5.6-5.6L9 9.4c.5-.5.6-1.1.5-1.7l-1-3.4C8.3 3.5 7.6 3 6.7 3Z"/></svg>
+      <span>(407) 459-5565</span>
+    </a>
+    <details class="reach">
+      <summary class="nav-contact"><span>Contact<span class="full"> us</span></span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+      <nav aria-label="Contact Livane Renovation" class="reach-links">
+        <a href="tel:+14074595565"><span>Call <strong>(407) 459-5565</strong></span><span aria-hidden="true">↗</span></a>
+        <a href="https://wa.me/14074595565" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="mailto:onur@livanerenovation.com">Email us <span aria-hidden="true">↗</span></a>
+        <a href="/quote">Request an estimate <span aria-hidden="true">↗</span></a>
+      </nav>
+    </details>
+  </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button>
 </header>
 <nav aria-label="Mobile navigation" id="mnav" class="mobile-nav" hidden>
@@ -230,11 +262,19 @@ footer{padding-block:36px}.footer-nav{margin-top:10px}
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
 const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)'), portrait=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)')
 const art=$('#source'), print=$('#print'), build=$('#build'), photo=$('#kphoto'), drawing=$('#drawing'), nav=$('.nav')
-const intro=$('.intro'),menu=$('#mnav'),toggle=$('.menu-btn')
+const intro=$('.intro'),menu=$('#mnav'),toggle=$('.menu-btn'),reach=$('.reach')
 const clearIntro=()=>{intro.classList.add('done');intro.style.animation='none'}
 for(let evt of ['wheel','touchstart','pointerdown','keydown','scroll'])addEventListener(evt,clearIntro,{passive:true,once:true})
 if(location.hash||scrollY>0)clearIntro()
-function openMenu(on){menu.hidden=!on;nav.classList.toggle('expanded',on);toggle.setAttribute('aria-expanded',String(on))}
+function openMenu(on){if(on)reach.open=false;menu.hidden=!on;nav.classList.toggle('expanded',on);toggle.setAttribute('aria-expanded',String(on))}
+reach.addEventListener('toggle',()=>{if(reach.open)openMenu(false)})
+const dismissContact=e=>{if(reach.open&&!reach.contains(e.target))reach.open=false}
+document.addEventListener('pointerdown',dismissContact)
+document.addEventListener('focusin',dismissContact)
+reach.addEventListener('click',e=>{if(e.target.closest('a'))reach.open=false})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&reach.open){reach.open=false;reach.querySelector('summary').focus({preventScroll:true})}
+})
 toggle.onclick=()=>openMenu(menu.hidden)
 menu.onclick=e=>{if(e.target.closest('a'))openMenu(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){openMenu(false);toggle.focus()}})
@@ -569,12 +609,18 @@ function resize(){
  const w=root.clientWidth,hh=$('#opening').offsetHeight
  if(width!==w||high!==hh){layout();width=w;high=hh}else{prev=-1;frame()}
 }
-addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',layout);reduced.addEventListener('change',layout)
+addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',()=>{if(document.querySelector('.showcase'))layout()});reduced.addEventListener('change',layout)
 for(let im of [art,photo])im.addEventListener('load',()=>{prev=-1;frame()})
 resize()
 requestAnimationFrame(prepareGround)
-document.fonts.ready.then(layout)
+document.fonts.ready.then(()=>{if(document.querySelector('.showcase'))layout()})
 })()
 
 </script>
-</body></html>
+<script>
+if(location.hash==='#layoutproof'&&window===window.top){
+document.body.innerHTML='<div id="proof"></div>'; document.body.style.cssText="overflow:hidden;padding:0;background:#888;"; document.querySelector('#proof').innerHTML='<div style="height:48px;display:flex;gap:18px;padding:8px 0" id="steps"></div><div style="display:flex;gap:20px;justify-content:center;"><iframe title="phone" style="background:#111;width:375px;height:812px;border:0" src="/"></iframe><div style="width:870px;height:860px;"><iframe title="desktop" style="background:#111;width:1250px;height:881px;border:0;transform-origin:0 0;transform:scale(.68)" src="/"></iframe></div></div>'
+for(let z of [0,1,2.4,4]){
+let bt=document.createElement("button");bt.textContent=String(z);bt.onclick=()=>{[...document.querySelectorAll('iframe')].forEach(f=>{f.contentWindow.scrollTo({top:z*f.contentWindow.innerHeight,behavior:'instant'})})};document.getElementById("steps").append(bt)}
+}
+</script></body></html>
