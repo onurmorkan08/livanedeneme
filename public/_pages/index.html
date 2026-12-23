@@ -24,11 +24,11 @@ body{cursor:auto;background:var(--black);color:var(--soft);font:400 16px/1.5 var
 img,canvas{display:block}a,button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:2px solid #a7bfd6;outline-offset:5px}button{cursor:pointer}
 h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .intro{pointer-events:none;background:#0c1016;transition:opacity .58s,visibility .58s;animation:clearintro .62s 1.25s both}
-.intro-logo{width:min(250px,48vw)}.intro-line{margin-top:20px;background:#ffffff21}.intro-line i{animation-duration:1.25s;background:#bccbe3}
+.intro-logo{width:min(250px,48vw);animation:signOut .26s .995s both}.intro.done .intro-logo{animation:none;opacity:0}@keyframes signOut{to{opacity:0}}.intro-line{margin-top:20px;background:#ffffff21}.intro-line i{animation-duration:1.25s;background:#bccbe3}
 @keyframes clearintro{to{opacity:0;visibility:hidden}}
 .nav{height:74px;padding:0 3.2vw;grid-template-columns:1fr auto auto;gap:3vw;background:linear-gradient(180deg,#090e15bb,#10131622);border-bottom:1px solid #ffffff2b;transition:background .3s,color .3s}
 .nav.scrolled,.nav.expanded{background:#10161fe8;backdrop-filter:blur(15px)}
-.nav .brand{width:100px;display:none}.nav .brand img{width:100%}.nav.scrolled .brand{display:block}.nav.scrolled .nav-note{display:none}
+.nav .brand{width:100px;display:none}.nav .brand img{width:100%}.nav.branded .brand{display:block}.nav.branded .nav-note{display:none}.nav.scrolled .nav-note{opacity:0}.nav.branded .brand{animation:brandIn .3s both}@keyframes brandIn{from{opacity:0}to{opacity:1}}
 .nav-note,.nav-contact,.nav-links,.footline,.line-link,.section-top,.reference-marquee-label,.touch{font:450 clamp(10px,.72vw,13px)/1.45 var(--sans);text-transform:uppercase;letter-spacing:.155em}
 .nav-note{color:#f5f0e7}.nav-note span{margin:0 .45em;color:#ddd1ba}
 .nav-contact{padding:11px 17px;background:#12131420;border-color:#f5eedb88;line-height:1.4;white-space:nowrap}.nav-links{gap:2vw;color:white}.nav-contact .short{display:none}
@@ -77,7 +77,7 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 #finishes{height:clamp(570px,66vw,1180px)}
 .stairs{position:absolute;left:7%;width:43%;top:-5%;height:101%;overflow:hidden}
 .stairs img{object-position:51% 56%}
-.folio{position:absolute;inset:0;pointer-events:none}.study{width:39%;aspect-ratio:608/845;background-size:275% auto;background-position:100% 98%;left:28%;top:19%}
+.folio{position:absolute;inset:0;pointer-events:none}.study{width:39%;aspect-ratio:608/600;background-size:275% auto;background-position:100% 100%;left:28%;top:29%}
 #finishes .storytext{left:68%;width:29%;top:52%}
 .chip{background:var(--art) no-repeat;position:absolute;box-shadow:-.4vw .75vw 1vw #0b080675;transform-origin:center;overflow:hidden}
 .chip.stone{background-size:1548.15% auto;background-position:72.25% 18.4%;width:15%;aspect-ratio:142/166;left:37%;top:39%}
@@ -96,7 +96,7 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-items:center}.footer-meta{color:#c3c7cc;font-size:11px}.footer-nav{font-size:10px}
 @media(max-width:1080px){.nav-note{font-size:9px}.nav{gap:2vw}.nav-links{gap:1.55vw}.nav-links,.nav-contact{font-size:9px}.nav-contact{padding:10px 12px}}
 @media(max-width:900px){
-.nav{height:64px;justify-content:space-between!important;padding:0 6vw!important}.nav .brand{display:none!important}.nav .nav-note{display:none}.nav.scrolled .brand{display:block!important}
+.nav{height:64px;justify-content:space-between!important;padding:0 6vw!important}.nav .brand{display:none!important}.nav .nav-note{display:none}.nav.branded .brand{display:block!important}
 .nav .brand img{width:88px!important}.nav .nav-contact{display:block;border:none;background:none;padding:12px 0;font-size:10px}.nav-contact .full{display:none}.nav-contact .short{display:inline}.nav .menu-btn{right:5vw!important}
 .footline{font-size:9px}.footline>span{letter-spacing:.12em}
 .service-list a{grid-template-columns:1fr 20px;gap:5px}.service-list i{grid-column:1}.service-list b{grid-column:2;grid-row:1}.closing-copy{display:flex;align-items:center}.round-link{margin:0}
@@ -114,14 +114,14 @@ footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-it
 .vellum{right:-6%;width:53%;top:auto;bottom:2%;opacity:.33}
 .sunlight{right:2%;width:83%;height:63%;top:-6%}.sunlight img{object-position:center 78%}
 .detail{bottom:auto;top:36%;left:-2%;width:31%}.sketch{top:0;width:50%}
-#bath .storytext{bottom:12%}#interiors .storytext{bottom:13%}.stairs{top:-2%;left:0;width:68%;height:62%}.study{width:57%;left:auto;right:-4%;top:5%}.folio .stone{left:47%;top:24%;width:25%}.folio .grain{left:65%;top:19%;width:17%}.folio .bronze{left:73%;top:31%;width:14%}
+#bath .storytext{bottom:12%}#interiors .storytext{bottom:13%}.stairs{top:-2%;left:0;width:68%;height:62%}.study{width:57%;left:auto;right:-4%;top:14%}.folio .stone{left:47%;top:24%;width:25%}.folio .grain{left:65%;top:19%;width:17%}.folio .bronze{left:73%;top:31%;width:14%}
 #finishes .storytext{bottom:8%}
 .ink{opacity:.91}.marquee-logo{padding:8px 18px 20px;width:180px}.marquee-logo span{font-size:8px}.reference-marquee-label{font-size:9px;padding-left:var(--pad)}
 .services{padding:52px 0 32px}.section-top{font-size:9px;letter-spacing:.12em;padding-bottom:20px}.service-list a{padding-block:14px}.service-list h3{font-size:29px}.service-list i{font-size:9px}.closing{padding-block:55px}.closing-copy{display:block}.closing h2{font-size:clamp(43px,12.2vw,92px)}.round-link{border:none;border-radius:0;width:fit-content;height:auto;display:inline-flex;margin-top:24px;border-bottom:1px solid}.round-link br{display:none}.round-link b{margin-left:10px}.touch{margin-top:26px}
 footer{padding-block:36px}.footer-nav{margin-top:10px}
 }
 @media(max-height:520px) and (orientation:landscape){#opening{min-height:390px}.nav{height:54px}.sheet,#interiors,#bath,#finishes{min-height:560px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none!important}.reference-marquee-track{animation:none}.reference-marquee-window{overflow:auto}.descend i:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.nav.branded .brand{animation:none}html{scroll-behavior:auto}.intro{display:none!important}.reference-marquee-track{animation:none}.reference-marquee-window{overflow:auto}.descend i:after{animation:none}}
 
 
 </style>
@@ -338,8 +338,8 @@ function cover(y){
  // Mount the original paper, sketch and stone fragments on a tall board.
  const top=dy+2,foot=dy+941*k
  c.drawImage(art,26,656,276,219,0,0,W,Math.max(top,H*.32))
- c.drawImage(art,603,782,436,154,0,foot-6,W,Math.max(1,H*1.09-foot+6))
- const mainCut=torn([[-5,dy+55],[W*.33,dy+18],[W*.67,dy+6],[W+5,dy+14]],23,1.6)
+ c.drawImage(art,603,782,436,154,0,foot-76,W,Math.max(1,H*1.09-foot+76))
+ const mainCut=torn([[-5,dy+55+lift*H*.15],[W*.33,dy+18+lift*H*.15],[W*.67,dy+6+lift*H*.15],[W+5,dy+14+lift*H*.15]],23,1.6)
  clip(c,[...mainCut,...torn([[W+2,foot-8+lift*H*.16],[W*.76,foot-28+lift*H*.16],[W*.42,foot-16+lift*H*.16],[-1,foot-54+lift*H*.16]],18,2)],central)
  const l=key.map(([x,v])=>[x-W*.18*lift,v-H*.095*lift])
  clip(c,[[-1,-1],...l,[-1,H*1.1]],()=>c.drawImage(art,0,0,203,941,-W*.185-W*.18*lift,-.05*H-H*.095*lift,W*.37,1.22*H))
@@ -521,7 +521,8 @@ let previousBuild=-1
 function drawNow(){
  raf=0;const y=Math.max(scrollY,0),still=reduced.matches
  if(y===prev)return
- nav.classList.toggle('scrolled',y>H*.23)
+ nav.classList.toggle('scrolled',y>H*.225)
+ nav.classList.toggle('branded',y>H*.507)
  const V=innerHeight
  const on=r=>r.y<=y+V+100&&r.y+r.h>y-100
  const amount=(r,a,b)=>still?1:E(a,b,(y+V-r.y)/V)
@@ -568,18 +569,12 @@ function resize(){
  const w=root.clientWidth,hh=$('#opening').offsetHeight
  if(width!==w||high!==hh){layout();width=w;high=hh}else{prev=-1;frame()}
 }
-addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',()=>{if(document.querySelector('.showcase'))layout()});reduced.addEventListener('change',layout)
+addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',layout);reduced.addEventListener('change',layout)
 for(let im of [art,photo])im.addEventListener('load',()=>{prev=-1;frame()})
 resize()
 requestAnimationFrame(prepareGround)
-document.fonts.ready.then(()=>{if(document.querySelector('.showcase'))layout()})
+document.fonts.ready.then(layout)
 })()
 
 </script>
-<script>
-if(location.hash==='#layoutproof'&&window===window.top){
-document.body.innerHTML='<div id="proof"></div>'; document.body.style.cssText="overflow:hidden;padding:0;background:#888;"; document.querySelector('#proof').innerHTML='<div style="height:48px;display:flex;gap:18px;padding:8px 0" id="steps"></div><div style="display:flex;gap:20px;justify-content:center;"><iframe title="phone" style="background:#111;width:376px;height:814px;border:0" src="/"></iframe><div style="width:870px;height:860px;"><iframe title="desktop" style="background:#111;width:1250px;height:881px;border:0;transform-origin:0 0;transform:scale(.68)" src="/"></iframe></div></div>'
-for(let z of [0,.20,.35,.56,.71,1,1.21,1.4,1.9,2.14,2.36,2.5,2.65,3.24,3.77,4.12,5,7.8]){
-let bt=document.createElement("button");bt.textContent=String(z);bt.onclick=()=>{[...document.querySelectorAll('iframe')].forEach(f=>{f.contentWindow.scrollTo({top:z*f.contentWindow.innerHeight,behavior:'instant'})})};document.getElementById("steps").append(bt)}
-}
-</script></body></html>
+</body></html>
