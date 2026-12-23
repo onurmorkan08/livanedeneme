@@ -34,7 +34,7 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .nav-links{gap:2vw;color:white}
 .contact-tools{display:flex;align-items:center;gap:clamp(14px,1.7vw,30px)}
 .contact-tools svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.direct-call{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;color:#fff7ec;font-size:clamp(12px,.9vw,15px);font-weight:500;letter-spacing:.045em;text-shadow:0 1px 6px #000}
+.direct-call{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;color:#fff7ec;font-size:clamp(12px,.9vw,15px);font-weight:500;letter-spacing:.045em;text-shadow:0 1px 3px #000,0 0 9px #0b0c0f}
 .direct-call svg{filter:drop-shadow(0 1px 3px #0008)}
 .reach{position:relative}
 .nav .nav-contact{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 19px;cursor:pointer;list-style:none;white-space:nowrap;border:0;background:#f3e8d5;color:#111720;font-weight:650;font-size:11px;letter-spacing:.13em;transition:background .2s;box-shadow:0 2px 15px #07090a26}
@@ -111,7 +111,7 @@ footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-it
 @media(max-width:1080px){.nav-note{font-size:9px}.nav-links{gap:1.55vw}.nav-links{font-size:9px}.nav .nav-contact{padding:0 14px;font-size:10px}}
 @media(max-width:900px){
 .nav{height:64px;justify-content:space-between!important;padding:0 6vw!important}.nav .brand{display:none!important}.nav .nav-note{display:none}.nav.branded .brand{display:block!important}
-.nav .brand img{width:88px!important}.nav .nav-contact{padding:0 clamp(11px,3.4vw,17px);gap:7px;font-size:10px;letter-spacing:.11em}.nav-contact .full{display:none}.nav .menu-btn{right:5vw!important}
+.nav .brand img{width:88px!important}.nav .nav-contact{padding:0 clamp(11px,3.4vw,17px);gap:7px;font-size:10px;letter-spacing:.11em}.nav-contact .full{display:none}.nav .menu-btn{right:5vw!important;filter:drop-shadow(0 1px 2px #111720bf)}
 .contact-tools{display:contents}.reach-links{left:0;right:auto;top:calc(100% + 8px)}
 .nav .direct-call{position:absolute;right:calc(5vw + 47px);top:50%;transform:translateY(-50%)}
 .direct-call svg{width:20px;height:20px}
@@ -609,18 +609,12 @@ function resize(){
  const w=root.clientWidth,hh=$('#opening').offsetHeight
  if(width!==w||high!==hh){layout();width=w;high=hh}else{prev=-1;frame()}
 }
-addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',()=>{if(document.querySelector('.showcase'))layout()});reduced.addEventListener('change',layout)
+addEventListener('resize',resize,{passive:true});addEventListener('scroll',frame,{passive:true});addEventListener('pageshow',layout);reduced.addEventListener('change',layout)
 for(let im of [art,photo])im.addEventListener('load',()=>{prev=-1;frame()})
 resize()
 requestAnimationFrame(prepareGround)
-document.fonts.ready.then(()=>{if(document.querySelector('.showcase'))layout()})
+document.fonts.ready.then(layout)
 })()
 
 </script>
-<script>
-if(location.hash==='#layoutproof'&&window===window.top){
-document.body.innerHTML='<div id="proof"></div>'; document.body.style.cssText="overflow:hidden;padding:0;background:#888;"; document.querySelector('#proof').innerHTML='<div style="height:48px;display:flex;gap:18px;padding:8px 0" id="steps"></div><div style="display:flex;gap:20px;justify-content:center;"><iframe title="phone" style="background:#111;width:375px;height:812px;border:0" src="/"></iframe><div style="width:870px;height:860px;"><iframe title="desktop" style="background:#111;width:1250px;height:881px;border:0;transform-origin:0 0;transform:scale(.68)" src="/"></iframe></div></div>'
-for(let z of [0,1,2.4,4]){
-let bt=document.createElement("button");bt.textContent=String(z);bt.onclick=()=>{[...document.querySelectorAll('iframe')].forEach(f=>{f.contentWindow.scrollTo({top:z*f.contentWindow.innerHeight,behavior:'instant'})})};document.getElementById("steps").append(bt)}
-}
-</script></body></html>
+</body></html>
