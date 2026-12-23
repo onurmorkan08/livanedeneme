@@ -31,7 +31,7 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .nav .brand{width:100px;display:none}.nav .brand img{width:100%}.nav.scrolled .brand{display:block}.nav.scrolled .nav-note{display:none}
 .nav-note,.nav-contact,.nav-links,.footline,.line-link,.section-top,.reference-marquee-label,.touch{font:450 clamp(10px,.72vw,13px)/1.45 var(--sans);text-transform:uppercase;letter-spacing:.155em}
 .nav-note{color:#f5f0e7}.nav-note span{margin:0 .45em;color:#ddd1ba}
-.nav-contact{padding:11px 17px;background:#12131420;border-color:#f5eedb88;line-height:1.4;white-space:nowrap}.nav-links{gap:2vw;color:white}
+.nav-contact{padding:11px 17px;background:#12131420;border-color:#f5eedb88;line-height:1.4;white-space:nowrap}.nav-links{gap:2vw;color:white}.nav-contact .short{display:none}
 .nav a:hover,.line-link:hover,.footline a:hover{opacity:.74}
 .mobile-nav[hidden]{display:none}.mobile-nav{display:grid;align-content:start;z-index:997;position:fixed;inset:64px 0 0;background:#10161ff7;backdrop-filter:blur(10px);padding:5vw 7vw 15vw;overflow:auto;overscroll-behavior:contain}
 .mobile-nav a{padding:.38em 0;font:400 clamp(26px,4.3svh,41px)/1.1 var(--book);border-bottom:1px solid #ffffff27}
@@ -70,17 +70,17 @@ h1,h2,p{margin:0}a{transition:color .25s,opacity .25s}
 .vellum{width:29%;aspect-ratio:560/213;background-size:298.57% auto;background-position:67.8% 0;right:0;top:0;opacity:.56;mix-blend-mode:luminosity}
 #bath{height:clamp(620px,67vw,1170px)}
 .sunlight{position:absolute;right:5%;top:-7%;width:52%;height:106%;overflow:hidden}.sunlight img{object-position:50% 64%}
-.shade{background:repeating-linear-gradient(101deg,rgba(33,22,9,.56) 0 6%,transparent 6% 11%);inset:-12% -55%;filter:blur(4px);mix-blend-mode:multiply}
+.daylight,.louvres{position:absolute;inset:0;width:100%;height:100%}.louvres[hidden]{display:none}.shade{background:repeating-linear-gradient(101deg,rgba(33,22,9,.4) 0 6%,transparent 6% 11%);inset:-12% -55%;filter:blur(4px);mix-blend-mode:multiply}
 #bath .storytext{top:44%}
 .detail{position:absolute;left:26%;bottom:1%;width:22.5%;aspect-ratio:.96;box-shadow:0 14px 22px #2f221b55;overflow:hidden}.detail img{object-position:50% 68%}
 .sketch{top:-2%;width:26%;left:2%;aspect-ratio:440/190;background-size:380% auto;background-position:60% 0;filter:grayscale(1) invert(1);mix-blend-mode:multiply;opacity:.65}
 #finishes{height:clamp(570px,66vw,1180px)}
 .stairs{position:absolute;left:7%;width:43%;top:-5%;height:101%;overflow:hidden}
 .stairs img{object-position:51% 56%}
-.folio{position:absolute;inset:0;pointer-events:none}.study{width:39%;aspect-ratio:608/845;background-size:275% auto;background-position:100% 28%;left:28%;top:19%}
-#finishes .storytext{left:66%;width:30%;top:52%}
+.folio{position:absolute;inset:0;pointer-events:none}.study{width:39%;aspect-ratio:608/845;background-size:275% auto;background-position:100% 98%;left:28%;top:19%}
+#finishes .storytext{left:68%;width:29%;top:52%}
 .chip{background:var(--art) no-repeat;position:absolute;box-shadow:-.4vw .75vw 1vw #0b080675;transform-origin:center;overflow:hidden}
-.chip.stone{background-size:1177.46% auto;background-position:87.3% 62%;width:15%;aspect-ratio:142/166;left:37%;top:39%}
+.chip.stone{background-size:1548.15% auto;background-position:72.25% 18.4%;width:15%;aspect-ratio:142/166;left:37%;top:39%}
 .chip.grain{background-size:1550% auto;background-position:79.4% 10%;width:10.5%;aspect-ratio:108/198;left:46%;top:32%}
 .chip.bronze{background-size:1899% auto;background-position:85.4% 22.6%;width:8.2%;aspect-ratio:88/108;left:52%;top:46%}
 .transfer{position:absolute;top:0;left:0;width:100%;z-index:8;pointer-events:none;visibility:hidden}
@@ -97,7 +97,7 @@ footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-it
 @media(max-width:1080px){.nav-note{font-size:9px}.nav{gap:2vw}.nav-links{gap:1.55vw}.nav-links,.nav-contact{font-size:9px}.nav-contact{padding:10px 12px}}
 @media(max-width:900px){
 .nav{height:64px;justify-content:space-between!important;padding:0 6vw!important}.nav .brand{display:none!important}.nav .nav-note{display:none}.nav.scrolled .brand{display:block!important}
-.nav .brand img{width:88px!important}.nav .nav-contact{display:block;border:none;background:none;padding:12px 0;font-size:10px}.nav .menu-btn{right:5vw!important}
+.nav .brand img{width:88px!important}.nav .nav-contact{display:block;border:none;background:none;padding:12px 0;font-size:10px}.nav-contact .full{display:none}.nav-contact .short{display:inline}.nav .menu-btn{right:5vw!important}
 .footline{font-size:9px}.footline>span{letter-spacing:.12em}
 .service-list a{grid-template-columns:1fr 20px;gap:5px}.service-list i{grid-column:1}.service-list b{grid-column:2;grid-row:1}.closing-copy{display:flex;align-items:center}.round-link{margin:0}
 }
@@ -106,15 +106,15 @@ footer{background:#10151d;color:#eee5d6;padding:3vw var(--pad);gap:20px;align-it
 #opening{min-height:520px}.agency{font-size:10px;letter-spacing:.48em}.footline{bottom:4.5%;left:var(--pad);right:var(--pad);grid-template-columns:1fr auto;align-items:end}.footline span{display:none}.footline .descend{justify-self:start;flex-direction:row-reverse;font-size:9px}.footline>a:last-child{font-size:9px}
 .sheet,#interiors,#bath,#finishes{height:clamp(670px,174vw,1180px)}
 .sheet .storytext,#interiors .storytext,#bath .storytext,#finishes .storytext{left:var(--pad);top:auto;bottom:11%;width:85%;transform:none}
-.storytext h2{font-size:clamp(53px,12.9vw,100px);line-height:.93}.storytext h2 br{display:none}.storytext h2 br+em:before{content:" "}.storytext p{margin:13px 0 15px;font-size:clamp(14px,3.6vw,21px);max-width:31ch}
+.storytext h2{font-size:clamp(41px,13.3vw,100px);line-height:.93}.storytext h2 br{display:none}.storytext h2 br+em:before{content:" "}.storytext p{margin:13px 0 15px;font-size:clamp(14px,3.6vw,21px);max-width:31ch}
 .storytext .line-link{font-size:10px}.elevation{width:106%;right:-3%;top:9%;transform:none}
 #kitchen .tissue{inset:-17% 0 -8%}
-.flourish{left:68%;width:53%;bottom:2%;opacity:.55}
+.flourish{left:68%;width:53%;bottom:1%;opacity:.36}
 .room{top:1%;left:-3%;width:101%;height:55%}
 .vellum{right:-6%;width:53%;top:auto;bottom:2%;opacity:.33}
 .sunlight{right:2%;width:83%;height:63%;top:-6%}.sunlight img{object-position:center 78%}
 .detail{bottom:auto;top:36%;left:-2%;width:31%}.sketch{top:0;width:50%}
-#bath .storytext{bottom:10%}.stairs{top:-2%;left:0;width:68%;height:62%}.study{width:57%;left:auto;right:0;top:1%}.folio .stone{left:47%;top:24%;width:25%}.folio .grain{left:65%;top:19%;width:17%}.folio .bronze{left:73%;top:31%;width:14%}
+#bath .storytext{bottom:12%}#interiors .storytext{bottom:13%}.stairs{top:-2%;left:0;width:68%;height:62%}.study{width:57%;left:auto;right:-4%;top:5%}.folio .stone{left:47%;top:24%;width:25%}.folio .grain{left:65%;top:19%;width:17%}.folio .bronze{left:73%;top:31%;width:14%}
 #finishes .storytext{bottom:8%}
 .ink{opacity:.91}.marquee-logo{padding:8px 18px 20px;width:180px}.marquee-logo span{font-size:8px}.reference-marquee-label{font-size:9px;padding-left:var(--pad)}
 .services{padding:52px 0 32px}.section-top{font-size:9px;letter-spacing:.12em;padding-bottom:20px}.service-list a{padding-block:14px}.service-list h3{font-size:29px}.service-list i{font-size:9px}.closing{padding-block:55px}.closing-copy{display:block}.closing h2{font-size:clamp(43px,12.2vw,92px)}.round-link{border:none;border-radius:0;width:fit-content;height:auto;display:inline-flex;margin-top:24px;border-bottom:1px solid}.round-link br{display:none}.round-link b{margin-left:10px}.touch{margin-top:26px}
@@ -133,7 +133,7 @@ footer{padding-block:36px}.footer-nav{margin-top:10px}
   <a class="brand" href="#top" aria-label="Livane Renovation home"><img alt="Livane Renovation" src="/story75/logo.png"></a>
   <div class="nav-note">Architectural renovation <span>/</span> South Florida</div>
   <nav aria-label="Main navigation" class="nav-links"><a href="#services">Services</a><a href="/projects">Projects</a><a href="/materials">Materials</a><a href="#references">References</a><a href="/about">Studio</a></nav>
-  <a class="nav-contact" href="/quote">Discuss a project &nbsp;↗</a>
+  <a class="nav-contact" href="/quote"><span class="full">Discuss a project</span><span class="short">Contact</span> &nbsp;↗</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button>
 </header>
 <nav aria-label="Mobile navigation" id="mnav" class="mobile-nav" hidden>
@@ -163,11 +163,11 @@ footer{padding-block:36px}.footer-nav{margin-top:10px}
       <div class="doorway" aria-hidden="true"><div class="leaf"></div><div class="leaf"></div></div>
     </div>
     <div class="vellum" aria-hidden="true"></div>
-    <div class="storytext"><h2>Living<br><em>spaces.</em></h2><p>From the way a door opens to the way a floor continues from room to room.</p><a class="line-link" href="/renovation">Interior renovation <b>↗</b></a></div>
+    <div class="storytext"><h2>Living<br><em>spaces.</em></h2><p>We fit doors, built-ins and flooring across adjoining rooms.</p><a class="line-link" href="/renovation">Interior renovation <b>↗</b></a></div>
   </section>
   <section class="sheet" id="bath">
     <div class="tissue limestone" aria-hidden="true"></div>
-    <div class="sunlight"><img id="bphoto" src="/story75/r358.jpg" alt="Stone bathroom with a timber screen and a freestanding tub"><div class="shade" aria-hidden="true"></div></div>
+    <div class="sunlight"><div class="daylight"><img id="bphoto" src="/story75/r358.jpg" alt="Stone bathroom with a timber screen and a freestanding tub"><canvas class="louvres" aria-hidden="true"></canvas></div><div class="shade" aria-hidden="true"></div></div>
     <div class="sketch" aria-hidden="true"></div>
     <div class="detail" aria-hidden="true"><img src="/story75/n20.jpg" alt=""></div>
     <div class="storytext"><h2>Stone<br><em>&amp; light.</em></h2><p>Bathroom renovations with custom vanities, natural stone and porcelain tile.</p><a class="line-link" href="/bathroom-remodeling">Bathroom remodeling <b>↗</b></a></div>
@@ -221,7 +221,7 @@ footer{padding-block:36px}.footer-nav{margin-top:10px}
 </div>
 </section>
 <section class="closing" id="contact">
-  <div class="closing-copy"><div><h2>Let’s talk<br><em>about your space.</em></h2><div class="touch"><a href="https://wa.me/14074595565" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="tel:+14074595565">407 459 5565</a></div></div><a class="round-link" href="/quote">Request an<br>estimate <b>↗</b></a></div>
+  <div class="closing-copy"><div><h2>Let’s talk<br><em>about your space.</em></h2><div class="touch"><a href="https://wa.me/14074595565" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="tel:+14074595565">407 459 5565</a></div></div><a class="round-link" href="/quote">Request an <br>estimate <b>↗</b></a></div>
 </section></main>
 <footer><a href="#top"><img src="/story75/logo.png" alt="Livane Renovation"></a><div class="footer-nav"><a href="#services">Services</a><a href="/projects">Projects</a><a href="/materials">Materials</a><a href="/references">References</a><a href="/about">Studio</a><a href="/blog">Guides</a></div><div class="footer-meta"><p><a href="mailto:onur@livanerenovation.com">onur@livanerenovation.com</a></p><p>© 2026 Livane Renovation</p><p>Design inspiration — Residence Allure, photographed by Ryan Linnegar, and Nordiska Kök.</p></div></footer>
 <script>
@@ -301,7 +301,6 @@ function layout(){
  if(innerWidth>900)openMenu(false)
  for(let s of sheets)boxes[s]=box($(s))
  H=boxes['#opening'].h;S=Math.min(W,H);prev=-1
- const ratio=W/H
  // Fold the original V7.1 landscape artboard into a portrait crop without squashing the signature.
  let k=M?Math.max(W/880,H*.76/941):Math.max(W/1672,H/941)
  if(M)k=Math.min(k,W*.635/444)
@@ -338,18 +337,18 @@ function cover(y){
  if(M){
  // Mount the original paper, sketch and stone fragments on a tall board.
  const top=dy+2,foot=dy+941*k
- c.drawImage(art,603,1,530,250,0,0,W,Math.max(top,H*.32))
- c.drawImage(art,392,707,720,231,0,foot-6,W,Math.max(1,H*1.09-foot+6))
- const mainCut=torn([[-5,dy+12],[W*.33,dy+9],[W*.67,dy+30],[W+5,dy]],23,2.35)
- clip(c,[...mainCut,[W,H*1.1],[0,H*1.1]],central)
+ c.drawImage(art,26,656,276,219,0,0,W,Math.max(top,H*.32))
+ c.drawImage(art,603,782,436,154,0,foot-6,W,Math.max(1,H*1.09-foot+6))
+ const mainCut=torn([[-5,dy+55],[W*.33,dy+18],[W*.67,dy+6],[W+5,dy+14]],23,1.6)
+ clip(c,[...mainCut,...torn([[W+2,foot-8+lift*H*.16],[W*.76,foot-28+lift*H*.16],[W*.42,foot-16+lift*H*.16],[-1,foot-54+lift*H*.16]],18,2)],central)
  const l=key.map(([x,v])=>[x-W*.18*lift,v-H*.095*lift])
  clip(c,[[-1,-1],...l,[-1,H*1.1]],()=>c.drawImage(art,0,0,203,941,-W*.185-W*.18*lift,-.05*H-H*.095*lift,W*.37,1.22*H))
  const right=cutout.map(([x,v])=>[x+W*.17*lift,v+H*.06*lift])
  clip(c,[[W,-1],...right,[W,H*1.1]],()=>c.drawImage(art,1103,0,411,941,W*.79+W*.17*lift,-.06*H+H*.06*lift,H*.48,H*1.22))
  let u=torn([[W*.57,H*1.09],[W*.75,H*.9],[W*.73,H*.78],[W*.82,H*.72],[W*.91,H*.73],[W,H*.62]],12,2)
  clip(c,[...u,[W,H*1.1]],()=>c.drawImage(art,1164,415,508,526,W*.49,H*.586,W*.79,H*.47))
- let v=torn([[0,H*.67],[W*.15,H*.72],[W*.18,H*.81],[W*.49,H*.94],[W*.55,H*1.07]],14,1.4)
- clip(c,[...v,[0,H*1.1]],()=>c.drawImage(art,0,536,520,405,0,H*.625,W*.66,H*.44))
+ let v=torn([[0,H*.60],[W*.26,H*.626],[W*.42,H*.66],[W*.41,H*.777],[W*.38,H*.864],[W*.34,H*1.07]],14,1.4)
+ clip(c,[...v,[0,H*1.1]],()=>c.drawImage(art,199,501,319,427,0,H*.55,W*.436,H*.456))
  }else{
  central()
  if(t>.001){
@@ -401,13 +400,15 @@ function elevation(t){
  }
  if(end){clip(c,kitchenEdge,()=>c.drawImage(photo,0,0,1100,821))}
  else{
+  c.save();path(c,kitchenEdge);c.clip()
   for(let [x,y,w,h,ox,oy,a,b] of parts){
    let q=E(a,b,t);if(q<.001)continue
    c.save();c.translate(ox*(1-q),oy*(1-q));c.globalAlpha=E(0,.18,q)
    if(q<.94){c.shadowColor='#29180773';c.shadowOffsetY=5;c.shadowBlur=10;c.fillStyle='#513e2a';c.fillRect(x,y,w,h);c.shadowColor='transparent'}
    c.beginPath();c.rect(x-.6,y-.6,w+1.2,h+1.2);c.clip()
-   clip(c,kitchenEdge,()=>c.drawImage(photo,0,0,1100,821));c.restore()
+   c.drawImage(photo,0,0,1100,821);c.restore()
   }
+  c.restore()
  }
  photo.classList.add('plated')
 }
@@ -417,12 +418,12 @@ function swatches(y){
  if(reduced.matches||t>=1){$('.transfer').style.visibility='hidden';return}
  const dest=boxes['.elevation']
  $('.transfer').style.visibility='visible'
- const targets=[[.788,.656,.175,.3],[.318,.176,.096,.44],[.608,.292,.142,.17]]
+ const targets=[[.792,.654,.168,.309],[.318,.176,.096,.44],[.605,.292,.145,.17]]
  sample.forEach((el,i)=>{
-  const [x,y0,w,h]=matStart[i],a=targets[i],u=E(.015+i*.043,.84+i*.058,t),arc=4*u*(1-u)
+  const [x,y0,w,h]=matStart[i],a=targets[i],u=E(.015+i*.043,.768+i*.049,t),arc=4*u*(1-u)
   let X=mix(x,dest.x+dest.w*a[0],u)+arc*W*[-.105,-.26,.058][i],Y=mix(y0,dest.y+dest.h*a[1],u)-arc*H*[.03,-.06,.025][i]
   const z=(1+arc*.27)
-  el.style.opacity=(M?1:E(.014,.16,t))*(1-E(.63+i*.05,.89+i*.05,t))
+  el.style.opacity=(M?1:E(.014,.16,t))*(1-E(.72+i*.045,.852+i*.055,t))
   el.style.width=csspx(w);el.style.height=csspx(h)
   el.style.transform='translate3d('+csspx(X)+','+csspx(Y)+',0) rotate('+(arc*[-5,4,7][i])+'deg) scale('+(z*mix(1,a[2]*dest.w/w,u))+','+(z*mix(1,a[3]*dest.h/h,u))+')'
  })
@@ -440,8 +441,6 @@ function drawInk(y){
   for(let k=1;k<dist.length;k++){let i=k*2,t=clamp((prog*length-dist[k-1])/(dist[k]-dist[k-1]||1));c.lineTo(mix(pts[i-2],pts[i],t),mix(pts[i-1],pts[i+1],t));if(t<1)break}c.stroke();c.restore()
  }
  const k=boxes['.elevation'],l=boxes['.room'],b=boxes['.sunlight'],s=boxes['.stairs']
- const a1=k.y+.65*k.h,a2=l.y+.3*l.h,a3=b.y+.25*b.h,water=b.y+b.h*.73
- const line=[W*.34,H*.969,W*.34,H*1.055,k.x+.414*k.w,k.y+k.h*.175,k.x+.414*k.w,k.y+.65*k.h,k.x+.79*k.w,k.y+.65*k.h,k.x+.79*k.w,k.y+.958*k.h,W*.84,l.y+.008*l.h,W*.84,l.y+.068*l.h,W*.32,l.y+.068*l.h,W*.32,l.y+.26*l.h,W*.32,l.y+l.h*.97,W*.1,l.y+.97*l.h,W*.1,b.y+b.h*.12,b.x+b.w*.24,b.y+b.h*.224,b.x+b.w*.24,water,b.x+b.w*.82,water,b.x+b.w*.82,b.y+b.h*.96,W*.79,s.y+s.h*.295,W*.62,s.y+s.h*.295,W*.62,s.y+s.h*.89,W*.24,s.y+s.h*.93]
  const tint='#ecd4a88c',pencil='#382a226e'
  function measure(x,start,end,t,col,dir=1){
    route([x,start,x,end],t,col,.85)
@@ -461,6 +460,20 @@ function drawInk(y){
  route([k.x+k.w*.79,k.y+.96*k.h,W*.838,l.y+.055*l.h,.32*W,l.y+.055*l.h,.09*W,l.y+.14*l.h],m,tint,.85)
  measure(M?.94*W:.655*W,l.y+.058*l.h,l.y+.928*l.h,fn(l.y,l.h),tint)
  route([0,l.y+.93*l.h,W*.47,l.y+.93*l.h,W*.67,l.y+.81*l.h],fn(l.y+l.h*.65,l.h*.43),tint,.8)
+ // Trace the real screen out of the living room and into the bathroom.
+ }
+ if(y+vh>l.y+l.h*.54&&y<b.y+.49*b.h){
+ const begin=l.y+l.h*.56,span=b.y+.27*b.h-begin,angle=begin+span*.59
+ const right=M?W*.964:W*.664
+ const lEdge=M?W*.83:W*.537, bEdge=b.x+.756*b.w
+ for(let j=0;j<8;j++){
+   let x=lEdge+j*W*.0075,o=right-j*W*.0065,end=bEdge-j*W*.012
+   let t=fn(begin+j*4,span*.93)
+   const trace=[x,begin,x,begin+.125*span,o,begin+(.31+j*.014)*span,o,angle+(.2-j*.01)*span,end,b.y+(.187-j*.008)*b.h,end,b.y+.42*b.h]
+   route(trace,t,'#f5d3a374',.75)
+   route([end,b.y+(.187-j*.008)*b.h,end,b.y+.42*b.h],E(.76,1,t),'#5d3c2799',.9)
+ }
+ 
  }
  if(y+vh>b.y-.16*b.h&&y<b.y+b.h){
  let o=M?.107*W:.42*W
@@ -472,6 +485,35 @@ function drawInk(y){
  let X=s.x+s.w*.4,Y=s.y+s.h*.944
  for(let i=0;i<7;i++){route([X-i*9,Y+i*6,X+s.w*.345+i*17,Y+i*6,W*.66,Y-s.h*.11+i*10],fn(s.y+s.h*.76,s.h*.38),tint,.65)}
  }
+}
+
+// Louver pivots are measured against the screen in the room image.
+// Keep the stone ledge, tub rim, hanging towel and fittings in front.
+const night=$('.louvres'),leafTexture=new Image()
+leafTexture.src='/story75/walnut-panel.webp'
+leafTexture.onload=()=>{prev=-1;frame()}
+function louvers(b,t,day){
+ const scene=$('.daylight')
+ move(scene,0,t*b.h*.14,1.115)
+ night.hidden=day===1
+ if(day===1)return
+ const w=Math.max(b.w,b.h*.75),h=w*4/3
+ const c=surface(night,b.w,b.h,1460)
+ c.fillStyle='rgba(32,19,7,'+(.33*(1-day))+')';c.fillRect(0,0,b.w,b.h)
+ c.translate((b.w-w)*.5,(b.h-h)*(M?.78:.64));c.scale(w/500,h/666.66)
+ clip(c,[[123,161],[392,161],[392,260],[383,342],[386,430],[385,478],[371,468],[346,463],[250,459],[137,461],[137,436],[123,435]],()=>{
+  for(let i=0;i<28;i++){
+   const q=E(i*.007,.79+i*.007,day),front=Math.cos(q*1.571)
+   if(front<.002)continue
+   const x=123.6+i*9.68,ww=9.72*front
+   c.globalAlpha=1-E(.83,1,q)
+   if(leafTexture.naturalWidth)c.drawImage(leafTexture,(i*37)%243,0,23,725,x,161,ww,318)
+   else {c.fillStyle='#51321e';c.fillRect(x,161,ww,318)}
+   const light=c.createLinearGradient(x,0,x+ww,0)
+   light.addColorStop(0,'#170b02b0');light.addColorStop(.24,'#1f150d45');light.addColorStop(.88,'#7f482124');light.addColorStop(1,'#ffc48c86')
+   c.fillStyle=light;c.fillRect(x,161,ww,318)
+  }
+ })
 }
 
 const leaves=$$('.leaf'), finishChips=$$('.folio .chip')
@@ -494,15 +536,15 @@ function drawNow(){
  }
  const r=boxes['.room']
  if(on(r)){
- let u=amount(r,.07,.65),t=travel(r)
+ let u=amount(r,.085,.79),t=travel(r)
  leaves.forEach((el,i)=>move(el,(i?1:-1)*u*r.w*.54,0,1,i?'scaleX(-1)':''))
- move($('#lphoto'),-.044*r.w*t,.13*r.h*t,1.15-u*.05)
+ move($('#lphoto'),-.044*r.w*t,.13*r.h*t,1.24-u*.14)
  move($('.vellum'),0,-t*S*.15)
  }
  const b=boxes['.sunlight']
  if(on(b)){
- const t=travel(b),light=amount(b,.01,.92)
- move($('#bphoto'),0,t*b.h*.14,1.115)
+ const t=travel(b),light=amount(b,.145,1.035)
+ louvers(b,t,light)
  move($('.shade'),-light*b.w*.53,0);$('.shade').style.opacity=1-light
  move($('.detail'),-S*.17*(1-light),-S*.18*t,1,'rotate('+(-7+7*light)+'deg)')
  move($('.sketch'),0,t*.13*S)
@@ -536,8 +578,8 @@ document.fonts.ready.then(()=>{if(document.querySelector('.showcase'))layout()})
 </script>
 <script>
 if(location.hash==='#layoutproof'&&window===window.top){
-document.body.innerHTML='<div id="proof"></div>'; document.body.style.cssText="overflow:hidden;padding:0;background:#888;"; document.querySelector('#proof').innerHTML='<div style="height:48px;display:flex;gap:18px;padding:8px 0" id="steps"></div><div style="display:flex;gap:20px;justify-content:center;"><iframe title="phone" style="background:#111;width:393px;height:852px;border:0" src="/"></iframe><div style="width:870px;height:860px;"><iframe title="desktop" style="background:#111;width:1440px;height:930px;border:0;transform-origin:0 0;transform:scale(.60)" src="/"></iframe></div></div>'
-for(let z of [0,.25,.5,.75,1,1.22,1.52,1.86,2.13,2.5,2.85,3.12,3.5,3.85,4.15,4.5,5]){
+document.body.innerHTML='<div id="proof"></div>'; document.body.style.cssText="overflow:hidden;padding:0;background:#888;"; document.querySelector('#proof').innerHTML='<div style="height:48px;display:flex;gap:18px;padding:8px 0" id="steps"></div><div style="display:flex;gap:20px;justify-content:center;"><iframe title="phone" style="background:#111;width:376px;height:814px;border:0" src="/"></iframe><div style="width:870px;height:860px;"><iframe title="desktop" style="background:#111;width:1250px;height:881px;border:0;transform-origin:0 0;transform:scale(.68)" src="/"></iframe></div></div>'
+for(let z of [0,.20,.35,.56,.71,1,1.21,1.4,1.9,2.14,2.36,2.5,2.65,3.24,3.77,4.12,5,7.8]){
 let bt=document.createElement("button");bt.textContent=String(z);bt.onclick=()=>{[...document.querySelectorAll('iframe')].forEach(f=>{f.contentWindow.scrollTo({top:z*f.contentWindow.innerHeight,behavior:'instant'})})};document.getElementById("steps").append(bt)}
 }
 </script></body></html>
